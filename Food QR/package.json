@@ -1,0 +1,40 @@
+{
+  "name": "food-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Food QR — a focused single-restaurant ordering and operations system (MERN, JavaScript-only).",
+  "license": "MIT",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "apps/mobile"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev -w @food-qr/api",
+    "dev:web": "npm run dev -w @food-qr/web",
+    "dev:mobile": "npm run start -w @food-qr/mobile",
+    "seed:demo": "node scripts/seed-demo.js",
+    "create:owner": "node scripts/create-owner.js",
+    "test": "npm run test -w @food-qr/api && npm run test -w @food-qr/web",
+    "test:api": "npm run test -w @food-qr/api",
+    "test:web": "npm run test -w @food-qr/web",
+    "lint": "eslint apps/web/src apps/api/src apps/api/tests apps/mobile/App.js apps/mobile/src scripts api",
+    "build": "npm run build -w @food-qr/web",
+    "build:mobile": "npm run export:android -w @food-qr/mobile",
+    "check:api": "node --check apps/api/src/server.js && node --check api/index.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.5.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Food QR",
+    "slug": "food-qr",
+    "scheme": "foodqr",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F6F2",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.foodqr.employee"
+    },
+    "android": {
+      "package": "com.foodqr.employee",
+      "adaptiveIcon": {
+        "backgroundColor": "#163329",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

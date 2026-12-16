@@ -1,0 +1,12 @@
+export const STAFF_ROLES = Object.freeze(['CHEF', 'WAITER']);
+export const ORDER_SOURCES = Object.freeze(['QR_CUSTOMER', 'WAITER_MANUAL', 'OWNER_MANUAL']);
+export const LINE_STATES = Object.freeze(['NEW', 'PREPARING', 'READY', 'SERVED', 'CANCELLED']);
+export const PAYMENT_METHODS = Object.freeze(['CASH', 'UPI', 'CARD', 'OTHER']);
+export const PAYMENT_STATUSES = Object.freeze(['UNPAID', 'PAID']);
+export const FOOD_TYPES = Object.freeze(['VEG', 'NON_VEG', 'EGG', 'OTHER']);
+export const STOCK_UNITS = Object.freeze(['g', 'ml', 'pcs']);
+export const TAX_TYPES = Object.freeze(['CGST_SGST', 'IGST']);
+export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
+export const DEFAULT_BUSINESS_DAY_START = '00:00';
+export const OWNER_COOKIE = 'fq_owner_session';
+export const CSRF_COOKIE = 'fq_csrf';
