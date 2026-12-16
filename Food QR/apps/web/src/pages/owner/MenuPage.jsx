@@ -5,7 +5,6 @@ import {
   Edit3,
   FolderPlus,
   ImagePlus,
-  Leaf,
   Plus,
   RefreshCw,
   Trash2,
@@ -285,7 +284,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
     if (!file) return;
     setFieldErrors((old) => ({ ...old, images: undefined }));
     if (!storage?.configured) {
-      setFieldErrors((old) => ({ ...old, images: 'Image uploads are not configured on this server. Use bundled demo art or paste an HTTPS image URL.' }));
+      setFieldErrors((old) => ({ ...old, images: 'Image uploads are not configured on this server. Use a bundled demo photo or paste an HTTPS image URL.' }));
       return;
     }
     setUploading(true);
@@ -296,7 +295,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
       toast.success('Image uploaded. Save the dish to keep it.');
     } catch (uploadError) {
       if (uploadError?.code === 'STORAGE_NOT_CONFIGURED') {
-        setFieldErrors((old) => ({ ...old, images: 'Image uploads are not configured on this server. Use bundled demo art or paste an HTTPS image URL.' }));
+        setFieldErrors((old) => ({ ...old, images: 'Image uploads are not configured on this server. Use a bundled demo photo or paste an HTTPS image URL.' }));
       } else {
         setFieldErrors((old) => ({ ...old, images: errorMessage(uploadError) }));
       }
@@ -395,7 +394,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
 
   const unit = form.stockUnit;
   const unitLabel = STOCK_UNIT_LABELS[unit] || unit;
-  const demoCount = form.images.filter((image) => image.secureUrl.startsWith('/demo-images/')).length;
+  const demoCount = form.images.filter((image) => image.secureUrl.startsWith('/demo-food/')).length;
 
   return (
     <Modal
@@ -475,7 +474,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
 
           {!storage?.configured ? (
             <p className="mb-3 rounded-xl border border-line bg-cream/60 px-3 py-2 text-[12px] leading-relaxed text-muted">
-              Cloud image uploads are not configured on this server ({storage?.provider || 'Cloudinary'} keys missing). Use the bundled demo art below, or paste an HTTPS image URL.
+              Cloud image uploads are not configured on this server ({storage?.provider || 'Cloudinary'} keys missing). Pick a bundled demo photo below, or paste an HTTPS image URL.
             </p>
           ) : null}
           {uploadNote ? <p className="mb-3 text-[12px] text-muted">{uploadNote}</p> : null}
@@ -486,12 +485,12 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
               {form.images.map((image, index) => (
                 <div key={image.secureUrl} className="group relative h-20 w-28 overflow-hidden rounded-xl border border-line bg-cream">
                   <img src={image.secureUrl} alt={image.alt || form.name || 'Dish image'} className="h-full w-full object-cover" />
-                  {index === 0 ? <span className="absolute left-1 top-1 rounded-md bg-[#163329] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#F4EFE2]">Cover</span> : null}
+                  {index === 0 ? <span className="absolute left-1 top-1 rounded-md bg-espresso px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-butter">Cover</span> : null}
                   <button
                     type="button"
                     onClick={() => removeImage(image.secureUrl)}
                     aria-label={`Remove image ${index + 1}`}
-                    className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-lg bg-[#163329]/85 text-white opacity-90 transition hover:bg-danger"
+                    className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-lg bg-espresso/85 text-white opacity-90 transition hover:bg-danger"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -522,8 +521,8 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
           </div>
 
           <div className="mt-3">
-            <p className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#4E5A53]">
-              <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" /> Bundled demo art
+            <p className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-ink-soft">
+              <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" /> Bundled demo photos
             </p>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
               {DEMO_ART_OPTIONS.map((option) => {
@@ -533,7 +532,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
                     key={option.url}
                     type="button"
                     title={option.label}
-                    aria-label={`Use ${option.label} artwork`}
+                    aria-label={`Use ${option.label} photo`}
                     aria-pressed={used}
                     disabled={used || form.images.length >= MAX_IMAGES}
                     onClick={() => addImage({ secureUrl: option.url, publicId: '', alt: form.name || option.label })}
@@ -549,7 +548,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
                 );
               })}
             </div>
-            {demoCount > 0 ? <p className="mt-1.5 text-[11.5px] text-muted">{demoCount} bundled artwork {demoCount === 1 ? 'image' : 'images'} selected.</p> : null}
+            {demoCount > 0 ? <p className="mt-1.5 text-[11.5px] text-muted">{demoCount} bundled demo {demoCount === 1 ? 'photo' : 'photos'} selected.</p> : null}
           </div>
         </section>
 
@@ -575,7 +574,7 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
             {form.variants.map((variant, index) => {
               const pricePaise = rupeeInputToPaise(variant.price);
               return (
-                <div key={variant.key} className="rounded-2xl border border-line bg-[#FBFAF7] p-3">
+                <div key={variant.key} className="rounded-2xl border border-line bg-[#FBF6EE] p-3">
                   <div className="grid gap-2.5 sm:grid-cols-[1.2fr_0.9fr_1fr_auto] sm:items-end">
                     <Field label={`Portion ${index + 1} name`} htmlFor={`variant-name-${variant.key}`} required>
                       <Input
@@ -609,12 +608,12 @@ function DishDialog({ open, onClose, item, categories, storage, presetCategory =
                       />
                     </Field>
                     <div className="flex items-center justify-between gap-2 sm:justify-end sm:pb-1">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-[#4E5A53]">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-ink-soft">
                         <input
                           type="checkbox"
                           checked={variant.active !== false}
                           onChange={(event) => setVariant(variant.key, { active: event.target.checked })}
-                          className="h-4 w-4 rounded accent-[#246B4D]"
+                          className="h-4 w-4 rounded accent-[#E64A32]"
                         />
                         Active
                       </label>
@@ -727,7 +726,7 @@ function DishCard({ item, onEdit, onDelete, onToggleActive, toggling }) {
         {cover ? (
           <img src={cover} alt={item.images[0]?.alt || item.name} loading="lazy" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#F5F1E6,#E7E1D2)] text-[#B8B2A2]">
+          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#FFF6E6,#EFE3D0)] text-stone">
             <UtensilsCrossed className="h-8 w-8" aria-hidden="true" />
           </div>
         )}
@@ -756,7 +755,7 @@ function DishCard({ item, onEdit, onDelete, onToggleActive, toggling }) {
         <ul className="mt-3.5 space-y-1.5 border-t border-line/80 pt-3">
           {item.variants.map((variant) => (
             <li key={variant.id} className={cn('flex items-center justify-between gap-2 text-[12.5px]', variant.active === false && 'opacity-50')}>
-              <span className="flex min-w-0 items-center gap-1.5 text-[#4E5A53]">
+              <span className="flex min-w-0 items-center gap-1.5 text-ink-soft">
                 <span className="truncate font-medium text-ink">{variant.name}</span>
                 <span className="shrink-0 text-muted">
                   · {formatQuantity(variant.consumptionAmount, item.stockUnit)}
@@ -770,7 +769,7 @@ function DishCard({ item, onEdit, onDelete, onToggleActive, toggling }) {
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <Leaf className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
             Standard prep: <span className="font-semibold text-ink">{formatQuantity(item.standardDailyPreparedQuantity, item.stockUnit)}</span>
           </span>
           {item.taxCategory ? <Badge tone="neutral">{item.taxCategory}</Badge> : null}
@@ -783,7 +782,7 @@ function DishCard({ item, onEdit, onDelete, onToggleActive, toggling }) {
               checked={item.active !== false}
               disabled={toggling}
               onChange={(event) => onToggleActive(item, event.target.checked)}
-              className="h-4 w-4 rounded accent-[#246B4D]"
+              className="h-4 w-4 rounded accent-[#E64A32]"
               aria-label={`${item.name} available on the menu`}
             />
             Available
@@ -955,7 +954,7 @@ export function MenuPage() {
                     aria-current={categoryFilter === 'ALL' ? 'true' : undefined}
                     className={cn(
                       'flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[13px] font-semibold transition',
-                      categoryFilter === 'ALL' ? 'bg-brand-soft text-brand-dark' : 'text-[#4E5A53] hover:bg-cream/70 hover:text-ink',
+                      categoryFilter === 'ALL' ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-cream/70 hover:text-ink',
                     )}
                   >
                     All dishes
@@ -969,7 +968,7 @@ export function MenuPage() {
                       <div
                         className={cn(
                           'group flex items-center gap-1 rounded-xl pr-1 transition',
-                          active ? 'bg-brand-soft text-brand-dark' : 'text-[#4E5A53] hover:bg-cream/70',
+                          active ? 'bg-brand-soft text-brand-dark' : 'text-ink-soft hover:bg-cream/70',
                         )}
                       >
                         <button
@@ -1078,7 +1077,7 @@ export function MenuPage() {
             ) : (
               <>
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-[22px] leading-none tracking-[-0.01em] text-ink">{activeCategory ? activeCategory.name : 'All dishes'}</h2>
+                  <h2 className="text-[22px] font-extrabold leading-none tracking-[-0.02em] text-ink">{activeCategory ? activeCategory.name : 'All dishes'}</h2>
                   <p className="text-[12.5px] text-muted">
                     {filtered.length} {filtered.length === 1 ? 'dish' : 'dishes'}
                     {activeCategory && activeCategory.active === false ? ' · category hidden from ordering' : ''}

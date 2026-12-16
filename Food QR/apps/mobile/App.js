@@ -98,7 +98,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={session ? 'dark' : 'light'} />
+      <StatusBar style={booting || session ? 'dark' : 'light'} />
       {booting ? (
         <BootScreen />
       ) : (
@@ -128,17 +128,19 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 17,
-    backgroundColor: colors.forest,
+    backgroundColor: colors.brand,
     alignItems: 'center',
     justifyContent: 'center',
   },
   bootLeaf: {
-    width: 22,
-    height: 22,
-    backgroundColor: '#E1A54A',
-    borderTopLeftRadius: 18,
-    borderBottomRightRadius: 18,
-    transform: [{ rotate: '-10deg' }],
+    width: 18,
+    height: 24,
+    backgroundColor: colors.creamOnDark,
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 14,
+    borderBottomLeftRadius: 14,
+    borderBottomRightRadius: 5,
+    transform: [{ rotate: '8deg' }],
   },
   bootTitle: { marginTop: 14, fontSize: 22, fontWeight: '800', color: colors.ink, letterSpacing: -0.2 },
   bootSub: { marginTop: 3, fontSize: 12, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase', color: colors.muted },

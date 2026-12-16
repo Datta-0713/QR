@@ -48,13 +48,13 @@ const ROLE_COPY = {
     label: 'Chef',
     hint: 'Sees live tickets and moves them New → Preparing → Ready. Can adjust today’s prepared quantities when stock control is allowed in Settings.',
     icon: ChefHat,
-    avatar: 'bg-amber-soft text-[#8A5A18]',
+    avatar: 'bg-amber-soft text-amber-deep',
   },
   WAITER: {
     label: 'Waiter',
     hint: 'Takes table orders, edits or cancels before the kitchen starts, and marks Ready dishes Served. Never sees prices or payments.',
     icon: ConciergeBell,
-    avatar: 'bg-[#EAF1F8] text-[#2D5B86]',
+    avatar: 'bg-info-soft text-info',
   },
 };
 
@@ -198,7 +198,7 @@ function EmployeeDialog({ open, onClose, staff }) {
           </Field>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBFAF7] px-3.5 py-3">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBF6EE] px-3.5 py-3">
           <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', roleMeta.avatar)}>
             <roleMeta.icon className="h-4 w-4" aria-hidden="true" />
           </span>
@@ -333,7 +333,7 @@ function ResetPinDialog({ open, onClose, staff }) {
             className="w-40 tracking-[0.35em]"
           />
         </Field>
-        <p className="rounded-xl border border-line bg-[#FBFAF7] px-3.5 py-2.5 text-[12px] leading-relaxed text-muted">
+        <p className="rounded-xl border border-line bg-[#FBF6EE] px-3.5 py-2.5 text-[12px] leading-relaxed text-muted">
           Tell {staff?.name?.split(' ')[0] || 'the employee'} the new PIN in person or over a private channel. The old PIN stops working straight away.
         </p>
       </form>
@@ -350,7 +350,7 @@ function StaffCard({ staff, busy, onEdit, onResetPin, onUnlock, onToggleActive }
   const locked = isLocked(staff);
   const active = staff.active !== false;
   return (
-    <article className={cn('card flex flex-col p-4 sm:p-5', !active && 'border-dashed bg-[#FBFAF7]', locked && 'border-[#EBC7C2]')}>
+    <article className={cn('card flex flex-col p-4 sm:p-5', !active && 'border-dashed bg-[#FBF6EE]', locked && 'border-[#EFCFCB]')}>
       <div className="flex items-start gap-3">
         <span className={cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-[15px] font-bold', meta.avatar, !active && 'opacity-60')}>
           {initials(staff.name)}
@@ -370,7 +370,7 @@ function StaffCard({ staff, busy, onEdit, onResetPin, onUnlock, onToggleActive }
       </div>
 
       {locked ? (
-        <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#F1CFCB] bg-danger-soft/70 px-3 py-2.5 text-[12.5px] leading-relaxed text-[#8F2E28]">
+        <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#EFCFCB] bg-danger-soft/70 px-3 py-2.5 text-[12.5px] leading-relaxed text-danger">
           <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <p className="font-semibold">Locked after too many wrong PIN attempts.</p>
@@ -529,11 +529,11 @@ export function EmployeesPage() {
             <StatCard label="Active team" value={counts.active} hint={`${counts.all} ${counts.all === 1 ? 'employee' : 'employees'} on record`} icon={Users} tone="ink" />
             <StatCard label="Chefs" value={counts.chefs} hint="Cook and move kitchen tickets" icon={ChefHat} tone="amber" />
             <StatCard label="Waiters" value={counts.waiters} hint="Take orders and serve Ready dishes" icon={ConciergeBell} tone="blue" />
-            <StatCard label="Locked accounts" value={counts.locked} hint="Unlock here or reset the PIN" icon={Lock} tone={counts.locked > 0 ? 'danger' : 'brand'} />
+            <StatCard label="Locked accounts" value={counts.locked} hint="Unlock here or reset the PIN" icon={Lock} tone={counts.locked > 0 ? 'danger' : 'success'} />
           </div>
 
           <InlineAlert tone="info" className="mb-5">
-            <span className="font-semibold text-[#2D5B86]">How employee sign-in works:</span> 5 wrong PIN attempts lock an account for 15 minutes. Deactivating an employee, changing their role or resetting their PIN ends their existing app session immediately. Staff members cannot sign in to this owner console.
+            <span className="font-semibold text-info">How employee sign-in works:</span> 5 wrong PIN attempts lock an account for 15 minutes. Deactivating an employee, changing their role or resetting their PIN ends their existing app session immediately. Staff members cannot sign in to this owner console.
           </InlineAlert>
 
           {staff.length === 0 ? (
@@ -601,8 +601,8 @@ export function EmployeesPage() {
                 </div>
               )}
 
-              <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBFAF7] px-4 py-3.5 text-[12px] leading-relaxed text-muted">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+              <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBF6EE] px-4 py-3.5 text-[12px] leading-relaxed text-muted">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                 <p>
                   <span className="font-semibold text-ink">Least privilege by design:</span> the employee API only ever returns the day’s tickets, menu availability and preparation — never money, payment status, GST, invoices or sales. Owners settle tickets here in the console.
                 </p>

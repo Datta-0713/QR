@@ -53,10 +53,10 @@ const NAV_GROUPS = [
 
 function ConnectionChip({ realtimeStatus, online }) {
   const map = {
-    connected: { dot: 'bg-[#4FA377]', text: 'Live', pulse: false, danger: false },
+    connected: { dot: 'bg-success', text: 'Live', pulse: false, danger: false },
     connecting: { dot: 'bg-amber', text: 'Connecting…', pulse: true, danger: false },
     reconnecting: { dot: 'bg-amber', text: 'Reconnecting…', pulse: true, danger: false },
-    polling: { dot: 'bg-[#8A938C]', text: 'Auto-refresh', pulse: false, danger: false },
+    polling: { dot: 'bg-stone', text: 'Auto-refresh', pulse: false, danger: false },
     offline: { dot: 'bg-danger', text: 'Offline', pulse: false, danger: true },
   };
   const state = !online ? map.offline : map[realtimeStatus] || map.connecting;
@@ -70,7 +70,7 @@ function ConnectionChip({ realtimeStatus, online }) {
             : 'Realtime updates are active.'
       }
       className={`inline-flex h-8 shrink-0 items-center gap-2 rounded-full border px-2.5 text-[12px] font-semibold sm:px-3 ${
-        state.danger ? 'border-[#EBC7C2] bg-danger-soft text-danger' : 'border-line bg-surface text-[#4E5A53]'
+        state.danger ? 'border-[#EFCFCB] bg-danger-soft text-danger' : 'border-line bg-surface text-ink-soft'
       }`}
     >
       <span className={`relative flex h-2 w-2`}>
@@ -88,15 +88,15 @@ function SidebarContent({ owner, onNavigate }) {
       <div className="flex items-center gap-3 px-1">
         <BrandMark />
         <div className="min-w-0">
-          <p className="font-display text-[21px] leading-none tracking-[-0.01em] text-[#F5EFE1]">Food QR</p>
-          <p className="mt-1 truncate text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#9FB9AA]">Owner console</p>
+          <p className="text-[19px] font-extrabold leading-none tracking-[-0.02em] text-butter">Food QR</p>
+          <p className="mt-1.5 truncate text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#B5A493]">Owner console</p>
         </div>
       </div>
 
       <nav aria-label="Owner sections" className="mt-8 flex-1 space-y-6 overflow-y-auto">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            <p className="px-3 pb-2 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8AA596]">{group.label}</p>
+            <p className="px-3 pb-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#9C8B7C]">{group.label}</p>
             <ul className="space-y-1">
               {group.items.map((item) => (
                 <li key={item.to}>
@@ -105,14 +105,15 @@ function SidebarContent({ owner, onNavigate }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-colors duration-150 ${
-                        isActive ? 'bg-[#F4EDDD] text-[#163329] shadow-[0_8px_20px_-12px_rgba(0,0,0,.6)]' : 'text-[#C3D5C9] hover:bg-white/[0.07] hover:text-white'
+                      `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-colors duration-150 ${
+                        isActive ? 'bg-white/[0.08] text-butter' : 'text-[#CDBFB1] hover:bg-white/[0.05] hover:text-butter'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <item.icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? 'text-brand-dark' : 'text-[#93AC9D] group-hover:text-[#E7BC74]'}`} aria-hidden="true" />
+                        {isActive ? <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-brand" /> : null}
+                        <item.icon className={`h-[18px] w-[18px] shrink-0 ${isActive ? 'text-brand' : 'text-[#9C8B7C] group-hover:text-amber'}`} aria-hidden="true" />
                         <span className="truncate">{item.label}</span>
                       </>
                     )}
@@ -124,14 +125,14 @@ function SidebarContent({ owner, onNavigate }) {
         ))}
       </nav>
 
-      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E7BC74] text-[12.5px] font-bold text-[#3A2A10]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber text-[12.5px] font-bold text-espresso">
             {initials(owner?.name)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-semibold text-[#F4EFE2]">{owner?.name}</p>
-            <p className="truncate text-[11.5px] text-[#9FB9AA]">{owner?.email}</p>
+            <p className="truncate text-[13px] font-semibold text-butter">{owner?.name}</p>
+            <p className="truncate text-[11.5px] text-[#B5A493]">{owner?.email}</p>
           </div>
         </div>
       </div>
@@ -254,16 +255,17 @@ export function OwnerShell() {
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-[268px] flex-col overflow-hidden bg-[#163329] px-5 py-6 lg:flex">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#2E7A59]/35 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#D99536]/10 blur-3xl" />
+      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col overflow-hidden bg-espresso px-5 py-6 lg:flex">
+        <div aria-hidden="true" className="grain-warm pointer-events-none absolute inset-0 opacity-60" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/[0.16] blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-amber/[0.08] blur-3xl" />
         <div className="relative flex h-full flex-col">
           <SidebarContent owner={owner} />
           <button
             type="button"
             onClick={onLogout}
             disabled={loggingOut}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-[13px] font-semibold text-[#C3D5C9] transition hover:bg-white/[0.07] hover:text-white disabled:opacity-50"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-[13px] font-semibold text-[#CDBFB1] transition hover:bg-white/[0.06] hover:text-butter disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             {loggingOut ? 'Signing out…' : 'Sign out'}
@@ -274,13 +276,13 @@ export function OwnerShell() {
       {/* Mobile drawer */}
       {mobileOpen ? (
         <div className="no-print fixed inset-0 z-[60] lg:hidden">
-          <div className="animate-fade absolute inset-0 bg-[#0F1F19]/55 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden="true" />
-          <div role="dialog" aria-modal="true" aria-label="Navigation" className="animate-rise absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col bg-[#163329] px-5 py-6 shadow-lift">
+          <div className="animate-fade absolute inset-0 bg-[#211B18]/60 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <div role="dialog" aria-modal="true" aria-label="Navigation" className="animate-rise absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col bg-espresso px-5 py-6 shadow-lift">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"
-              className="absolute right-4 top-5 flex h-9 w-9 items-center justify-center rounded-xl text-[#C3D5C9] hover:bg-white/10 hover:text-white"
+              className="absolute right-4 top-5 flex h-9 w-9 items-center justify-center rounded-xl text-[#CDBFB1] hover:bg-white/10 hover:text-butter"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -290,7 +292,7 @@ export function OwnerShell() {
                 type="button"
                 onClick={onLogout}
                 disabled={loggingOut}
-                className="mt-4 flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-[13px] font-semibold text-[#C3D5C9] transition hover:bg-white/[0.07] hover:text-white disabled:opacity-50"
+                className="mt-4 flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-[13px] font-semibold text-[#CDBFB1] transition hover:bg-white/[0.06] hover:text-butter disabled:opacity-50"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 {loggingOut ? 'Signing out…' : 'Sign out'}
@@ -300,8 +302,8 @@ export function OwnerShell() {
         </div>
       ) : null}
 
-      <div className="lg:pl-[268px]">
-        <header className="no-print sticky top-0 z-30 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
+      <div className="lg:pl-[264px]">
+        <header className="no-print sticky top-0 z-30 border-b border-line/80 bg-canvas/88 backdrop-blur-md">
           <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
@@ -313,7 +315,7 @@ export function OwnerShell() {
                 <MenuIcon className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
               <div className="min-w-0">
-                <p className="truncate text-[14px] font-semibold leading-tight text-ink sm:text-[15px]">
+                <p className="truncate text-[14px] font-bold leading-tight text-ink sm:text-[15px]">
                   {greeting}, {firstName}
                 </p>
                 <p className="mt-0.5 truncate text-[11.5px] text-muted sm:text-[12px]">{todayLabel}</p>
@@ -334,7 +336,7 @@ export function OwnerShell() {
                       : 'Voice announcements off — click to unmute'
                 }
                 className={`flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-semibold transition ${
-                  voice.enabled ? 'border-[#C9E1D2] bg-brand-soft text-brand-dark' : 'border-line bg-surface text-muted hover:text-ink'
+                  voice.enabled ? 'border-[#EFD9B4] bg-amber-soft text-amber-deep' : 'border-line bg-surface text-muted hover:text-ink'
                 }`}
               >
                 {voice.enabled ? <Volume2 className="h-3.5 w-3.5" aria-hidden="true" /> : <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />}

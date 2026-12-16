@@ -142,7 +142,7 @@ Response `200` (`Cache-Control: no-store`):
       "items": [
         {
           "id": "…", "name": "Paneer Tikka", "description": "…", "categoryId": "…", "foodType": "VEG",
-          "images": [{ "secureUrl": "/demo-images/paneer-tikka.svg", "alt": "Paneer Tikka" }],
+          "images": [{ "secureUrl": "/demo-food/paneer-tikka-tandoori-skewers.webp", "alt": "Paneer Tikka" }],
           "dishAvailable": true, "manualOutOfStock": false,
           "variants": [
             { "id": "…", "name": "Half", "pricePaise": 28000, "taxRateBps": 0, "consumptionAmount": 180,
@@ -340,7 +340,7 @@ For inactive tables `publicUrl`, `qrSvg` and `qrDataUrl` are empty strings. `pub
 {
   "id": "…", "name": "Paneer Tikka", "description": "…", "categoryId": "…", "categoryName": "Starters & Chaat",
   "foodType": "VEG",
-  "images": [{ "publicId": "", "secureUrl": "/demo-images/paneer-tikka.svg", "alt": "Paneer Tikka", "sortOrder": 0 }],
+  "images": [{ "publicId": "", "secureUrl": "/demo-food/paneer-tikka-tandoori-skewers.webp", "alt": "Paneer Tikka", "sortOrder": 0 }],
   "variants": [{ "id": "…", "name": "Half", "pricePaise": 28000, "consumptionAmount": 180, "active": true }],
   "stockUnit": "g", "standardDailyPreparedQuantity": 3600,
   "taxRateBps": null, "taxCategory": "", "active": true, "sortOrder": 0,

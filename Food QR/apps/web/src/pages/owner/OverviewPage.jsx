@@ -23,7 +23,7 @@ import { KitchenStatusBadge } from '../../components/domain.jsx';
 const PIPELINE = [
   { key: 'NEW', label: 'New', hint: 'Waiting for kitchen', tone: 'amber', icon: ClipboardList },
   { key: 'PREPARING', label: 'Preparing', hint: 'On the stove', tone: 'blue', icon: ChefHat },
-  { key: 'READY', label: 'Ready', hint: 'For the floor', tone: 'green', icon: ConciergeBell },
+  { key: 'READY', label: 'Ready', hint: 'For the floor', tone: 'success', icon: ConciergeBell },
   { key: 'SERVED', label: 'Served', hint: 'At the table', tone: 'neutral', icon: CircleCheck },
   { key: 'CANCELLED', label: 'Cancelled', hint: 'Nothing active', tone: 'neutral', icon: TriangleAlert },
 ];
@@ -81,7 +81,7 @@ export function OverviewPage() {
           value={formatMoney(sales.collectedTotalPaise)}
           hint={`From ${sales.paidOrderCount} paid ${sales.paidOrderCount === 1 ? 'ticket' : 'tickets'}`}
           icon={BadgeIndianRupee}
-          tone="brand"
+          tone="success"
         />
         <StatCard
           label="Outstanding"
@@ -121,21 +121,21 @@ export function OverviewPage() {
               const count = kitchenCounts[stage.key] || 0;
               const tones = {
                 amber: 'bg-amber-soft text-amber-deep',
-                blue: 'bg-[#EAF1F8] text-[#2D5B86]',
-                green: 'bg-brand-soft text-brand-dark',
-                neutral: 'bg-cream text-[#58615B]',
+                blue: 'bg-info-soft text-info',
+                success: 'bg-success-soft text-success-dark',
+                neutral: 'bg-cream text-ink-soft',
               };
               return (
                 <button
                   key={stage.key}
                   type="button"
                   onClick={() => navigate(`/owner/orders?status=${stage.key}`)}
-                  className="group flex flex-col items-start rounded-2xl border border-line bg-[#FBFAF7] p-3.5 text-left transition hover:border-line-strong hover:bg-surface hover:shadow-card"
+                  className="group flex flex-col items-start rounded-2xl border border-line bg-[#FBF6EE] p-3.5 text-left transition hover:border-line-strong hover:bg-surface hover:shadow-card"
                 >
                   <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${tones[stage.tone]}`}>
                     <stage.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="tabular mt-3 font-display text-[28px] leading-none tracking-[-0.02em] text-ink">{count}</span>
+                  <span className="tabular mt-3 text-[26px] font-extrabold leading-none tracking-[-0.03em] text-ink">{count}</span>
                   <span className="mt-1.5 text-[13px] font-semibold text-ink">{stage.label}</span>
                   <span className="mt-0.5 text-[11.5px] leading-snug text-muted">{stage.hint}</span>
                 </button>
@@ -158,7 +158,7 @@ export function OverviewPage() {
               }
             />
             <p className="mt-2 text-[12px] leading-relaxed text-muted">
-              Paid tickets stay visible on the floor in green. Unpaid tickets are settled only when you explicitly select them in Orders.
+              Paid tickets stay visible on the floor with a calm green marker. Unpaid tickets are settled only when you explicitly select them in Orders.
             </p>
           </div>
         </SectionCard>
@@ -174,16 +174,16 @@ export function OverviewPage() {
         >
           <div className="grid grid-cols-3 gap-2.5">
             <div className="rounded-2xl bg-cream/70 px-3 py-3">
-              <p className="text-[11.5px] font-medium text-muted">Active dishes</p>
-              <p className="tabular mt-1 font-display text-[24px] leading-none text-ink">{preparation.totalActiveDishes}</p>
+              <p className="text-[11.5px] font-semibold text-muted">Active dishes</p>
+              <p className="tabular mt-1 text-[22px] font-extrabold leading-none text-ink">{preparation.totalActiveDishes}</p>
             </div>
             <div className="rounded-2xl bg-amber-soft/70 px-3 py-3">
-              <p className="text-[11.5px] font-medium text-[#8A5A18]">Low stock</p>
-              <p className="tabular mt-1 font-display text-[24px] leading-none text-[#7A4C12]">{preparation.lowStockCount}</p>
+              <p className="text-[11.5px] font-semibold text-amber-deep">Low stock</p>
+              <p className="tabular mt-1 text-[22px] font-extrabold leading-none text-amber-deep">{preparation.lowStockCount}</p>
             </div>
             <div className="rounded-2xl bg-danger-soft/70 px-3 py-3">
-              <p className="text-[11.5px] font-medium text-[#8F2E28]">Sold out</p>
-              <p className="tabular mt-1 font-display text-[24px] leading-none text-[#8F2E28]">{preparation.soldOutCount}</p>
+              <p className="text-[11.5px] font-semibold text-danger">Sold out</p>
+              <p className="tabular mt-1 text-[22px] font-extrabold leading-none text-danger">{preparation.soldOutCount}</p>
             </div>
           </div>
 
@@ -237,10 +237,10 @@ export function OverviewPage() {
                     type="button"
                     onClick={() => navigate(`/owner/orders?table=${table.tableId}`)}
                     className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition hover:shadow-card ${
-                      allPaid ? 'border-[#BFDACB] bg-[#F5FAF6]' : table.unpaidCount > 0 ? 'border-line bg-surface' : 'border-line bg-surface'
+                      allPaid ? 'border-[#C7DFD0] bg-success-soft/60' : table.unpaidCount > 0 ? 'border-line bg-surface' : 'border-line bg-surface'
                     }`}
                   >
-                    <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 ${allPaid ? 'bg-brand' : table.unpaidCount > 0 ? 'bg-amber' : 'bg-line-strong'}`} />
+                    <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1 ${allPaid ? 'bg-success' : table.unpaidCount > 0 ? 'bg-amber' : 'bg-line-strong'}`} />
                     <div className="flex items-start justify-between gap-2 pl-1.5">
                       <div className="min-w-0">
                         <p className="truncate text-[15px] font-bold tracking-[-0.01em] text-ink">{table.tableLabel}</p>
@@ -253,13 +253,13 @@ export function OverviewPage() {
                     <div className="mt-3 flex items-end justify-between gap-2 pl-1.5">
                       <div>
                         <p className="text-[11px] font-medium text-muted">Outstanding</p>
-                        <p className={`tabular text-[16px] font-bold ${table.unpaidTotalPaise > 0 ? 'text-[#7A4C12]' : 'text-brand-dark'}`}>
+                        <p className={`tabular text-[16px] font-bold ${table.unpaidTotalPaise > 0 ? 'text-amber-deep' : 'text-success-dark'}`}>
                           {formatMoney(table.unpaidTotalPaise)}
                         </p>
                       </div>
                       <div className="text-right">
                         <p className="text-[11px] font-medium text-muted">Paid</p>
-                        <p className="tabular text-[13px] font-semibold text-ink">{formatMoney(table.paidTotalPaise)}</p>
+                        <p className="tabular text-[13px] font-semibold text-success-dark">{formatMoney(table.paidTotalPaise)}</p>
                       </div>
                     </div>
                   </button>
@@ -307,7 +307,7 @@ export function OverviewPage() {
                           </span>
                         </div>
                       </div>
-                      <span className="tabular shrink-0 text-[14px] font-bold text-[#7A4C12]">{formatMoney(order.totalPaise)}</span>
+                      <span className="tabular shrink-0 text-[14px] font-bold text-amber-deep">{formatMoney(order.totalPaise)}</span>
                     </button>
                   </li>
                 ))}

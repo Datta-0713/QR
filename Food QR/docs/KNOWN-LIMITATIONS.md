@@ -26,7 +26,7 @@
 
 ## 3. Files and uploads (Cloudinary) — optional and unverified live
 
-- Without Cloudinary credentials the owner console runs in **demo mode**: the 19 bundled SVG dish images in `apps/web/public/demo-images/` and clear messaging. `POST /owner/uploads/sign` returns `503 STORAGE_NOT_CONFIGURED`; the delete endpoint returns a demo-mode no-op.
+- Without Cloudinary credentials the owner console runs in **demo mode**: the 19 bundled, free-licensed dish photos in `apps/web/public/demo-food/` (credited in `apps/web/public/demo-food/DEMO-IMAGE-SOURCES.md`) and clear messaging. `POST /owner/uploads/sign` returns `503 STORAGE_NOT_CONFIGURED`; the delete endpoint returns a demo-mode no-op.
 - The signed-upload flow (sign → direct upload → save URL) and deletion were **not exercised against real Cloudinary**; the client request shape is unit-tested with a mocked `fetch`.
 - `allowedFormats` and `maxFileSizeBytes` returned by the signing endpoint are enforced by the client UI; configure them on the Cloudinary side if server-side enforcement is required.
 - CSP allows images only from self, `data:`, `blob:` and `https://res.cloudinary.com`; arbitrary external image URLs accepted by the schema will not render.

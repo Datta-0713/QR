@@ -258,7 +258,7 @@ export function SettingsPage() {
       <div className="mb-6 flex flex-col gap-4 sm:mb-7 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 max-w-2xl">
           <p className="section-label mb-2">Settings</p>
-          <h1 className="font-display text-[30px] leading-[1.1] tracking-[-0.015em] text-ink sm:text-[36px]">Restaurant settings</h1>
+          <h1 className="text-[28px] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[34px]">Restaurant settings</h1>
           <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">
             Profile, business-day cutover, GST and receipt behaviour, voice announcements and team permissions — one workspace, one restaurant.
           </p>
@@ -378,7 +378,7 @@ export function SettingsPage() {
                 />
               </Field>
             </div>
-            <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-[#FBFAF7] px-3.5 py-3 text-[12px] leading-relaxed text-muted">
+            <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-[#FBF6EE] px-3.5 py-3 text-[12px] leading-relaxed text-muted">
               <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
               Each business day, every active dish starts fresh at its standard prepared quantity. A same-day override never edits the standard, and no scheduled job is needed — the board switches on the first request after cutover.
             </p>
@@ -523,7 +523,7 @@ export function SettingsPage() {
                       step={0.05}
                       value={form.voiceRate}
                       onChange={(event) => setField('voiceRate', Number(event.target.value))}
-                      className="h-2 w-full cursor-pointer accent-[#246B4D]"
+                      className="h-2 w-full cursor-pointer accent-[#E64A32]"
                     />
                     <span className="tabular w-12 shrink-0 text-right text-[12.5px] font-semibold text-ink">{Number(form.voiceRate).toFixed(2)}×</span>
                   </div>
@@ -539,7 +539,7 @@ export function SettingsPage() {
                       step={0.05}
                       value={form.voiceVolume}
                       onChange={(event) => setField('voiceVolume', Number(event.target.value))}
-                      className="h-2 w-full cursor-pointer accent-[#246B4D]"
+                      className="h-2 w-full cursor-pointer accent-[#E64A32]"
                     />
                     <span className="tabular w-12 shrink-0 text-right text-[12.5px] font-semibold text-ink">{Math.round(Number(form.voiceVolume) * 100)}%</span>
                   </div>
@@ -547,7 +547,7 @@ export function SettingsPage() {
                 </Field>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-[#FBFAF7] px-3.5 py-3">
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-[#FBF6EE] px-3.5 py-3">
                 <Button
                   size="sm"
                   variant="secondary"
@@ -572,7 +572,7 @@ export function SettingsPage() {
         {/* Side column */}
         <div className="min-w-0 space-y-5">
           <div className="xl:sticky xl:top-[84px] xl:space-y-5">
-            <SectionCard title="Save your changes" className={cn(dirty && 'border-[#EBD29B]')}>
+            <SectionCard title="Save your changes" className={cn(dirty && 'border-[#F0D8AE]')}>
               <div className="flex items-start gap-2.5">
                 <span className={cn('mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', dirty ? 'bg-amber-soft text-amber-deep' : 'bg-brand-soft text-brand-dark')}>
                   {dirty ? <Clock className="h-3.5 w-3.5" aria-hidden="true" /> : <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -605,7 +605,7 @@ export function SettingsPage() {
               <ul className="space-y-3">
                 <li className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-2.5">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-[#5B665F]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-ink-soft">
                       <Wifi className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -621,7 +621,7 @@ export function SettingsPage() {
                 </li>
                 <li className="flex items-start justify-between gap-3 border-t border-line pt-3">
                   <div className="flex min-w-0 items-start gap-2.5">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-[#5B665F]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-ink-soft">
                       <ImagePlus className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -629,7 +629,7 @@ export function SettingsPage() {
                       <p className="mt-0.5 text-[12px] leading-snug text-muted">
                         {storage?.configured
                           ? 'Cloudinary signed uploads are active for dish photos and branding.'
-                          : 'Cloudinary keys are not set. Use bundled demo art or paste HTTPS image URLs — no uploads.'}
+                          : 'Cloudinary keys are not set. Use a bundled demo photo or paste HTTPS image URLs — no uploads.'}
                       </p>
                     </div>
                   </div>
@@ -637,7 +637,7 @@ export function SettingsPage() {
                 </li>
                 <li className="flex items-start justify-between gap-3 border-t border-line pt-3">
                   <div className="flex min-w-0 items-start gap-2.5">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-[#5B665F]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream text-ink-soft">
                       <BadgeIndianRupee className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">

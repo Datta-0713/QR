@@ -718,7 +718,7 @@ export function ChefScreen({ session, onSignOut, onUnauthorized }) {
                       ) : !item.dishAvailable ? (
                         <Pill label="Sold out" tone="danger" />
                       ) : (
-                        <Pill label="Available" tone="brand" />
+                        <Pill label="Available" tone="success" />
                       )}
                     </View>
                   </View>
@@ -736,7 +736,7 @@ export function ChefScreen({ session, onSignOut, onUnauthorized }) {
                     </View>
                     <View style={styles.prepStat}>
                       <Text style={styles.prepStatLabel}>Remaining</Text>
-                      <Text style={[styles.prepStatValue, { color: item.remainingQuantity <= 0 || item.manualOutOfStock ? colors.danger : colors.brandDark }]}>
+                      <Text style={[styles.prepStatValue, { color: item.remainingQuantity <= 0 || item.manualOutOfStock ? colors.danger : colors.amberDeep }]}>
                         {formatQuantity(item.remainingQuantity)}
                       </Text>
                       <Text style={styles.prepStatUnit}>{item.stockUnit}</Text>
@@ -833,7 +833,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
-  noteText: { fontSize: 12.5, fontWeight: '700', color: '#6E4510', lineHeight: 18 },
+  noteText: { fontSize: 12.5, fontWeight: '700', color: colors.amberDeep, lineHeight: 18 },
   lineRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 11, gap: 10 },
   lineDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
   qtyBox: {
@@ -850,7 +850,7 @@ const styles = StyleSheet.create({
   lineName: { fontSize: 14.5, fontWeight: '800', color: colors.ink, lineHeight: 20 },
   lineVariantInline: { fontSize: 12.5, fontWeight: '600', color: colors.muted },
   strike: { textDecorationLine: 'line-through', color: colors.muted },
-  lineNote: { marginTop: 3, fontSize: 12.5, lineHeight: 18, color: '#6E4510', fontWeight: '600' },
+  lineNote: { marginTop: 3, fontSize: 12.5, lineHeight: 18, color: colors.amberDeep, fontWeight: '600' },
   lineMeta: { marginTop: 3, fontSize: 11.5, lineHeight: 16, color: colors.muted },
   lineFooter: { flexDirection: 'row', alignItems: 'center', marginTop: 8, flexWrap: 'wrap' },
   prepHelp: { fontSize: 12.5, lineHeight: 18, color: colors.muted, marginBottom: 10 },

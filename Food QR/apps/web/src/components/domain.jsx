@@ -39,8 +39,8 @@ export function RoleBadge({ role, className }) {
 export function LineStateDot({ state }) {
   const colors = {
     NEW: 'bg-amber',
-    PREPARING: 'bg-[#3E78AD]',
-    READY: 'bg-brand',
+    PREPARING: 'bg-info',
+    READY: 'bg-success',
     SERVED: 'bg-muted',
     CANCELLED: 'bg-danger',
   };

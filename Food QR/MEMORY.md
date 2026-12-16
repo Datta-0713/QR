@@ -47,7 +47,7 @@ Food QR is **feature-complete in the repository** and verified locally. It is an
 
 - Restaurant **Noorbagh Kitchen**, owner **Aarav Mehta**, login `owner@noorbagh.local`; password read from `demo-credentials.local.txt` (changes on each API restart).
 - Staff: `CHEF01` / PIN `246810` (Imran Qureshi); `WAIT01` / PIN `135790` (Priya Nair); `WAIT02` / PIN `135791` (Rohit Verma).
-- 5 categories, 19 dishes with SVG art in `apps/web/public/demo-images/`; Laal Maas and Tandoori Mushroom are never sold in seeded history (so zero-sale rows appear on Sales); 8 tables; 150 days of sales aggregates; 8 current-day tickets (3 paid, 5 open incl. mid-kitchen Table 2, cancelled-line Table 3, owner manual Table 6, waiter Terrace 1).
+- 5 categories, 19 dishes with free-licensed WebP dish photos in `apps/web/public/demo-food/`; Laal Maas and Tandoori Mushroom are never sold in seeded history (so zero-sale rows appear on Sales); 8 tables; 150 days of sales aggregates; 8 current-day tickets (3 paid, 5 open incl. mid-kitchen Table 2, cancelled-line Table 3, owner manual Table 6, waiter Terrace 1).
 
 ## Commands (run from `Food QR`)
 

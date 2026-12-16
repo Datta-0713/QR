@@ -45,13 +45,13 @@ import {
 } from '../../components/ui.jsx';
 import { useToast } from '../../components/toast.jsx';
 
-const CHART_COLORS = ['#246B4D', '#D99536', '#4F8B70', '#E3B871', '#8AAE97', '#D8D4C8'];
+const CHART_COLORS = ['#E64A32', '#F2B544', '#211B18', '#82776D', '#F0A891', '#E6DCCE'];
 
 const PAYMENT_META = [
-  { key: 'CASH', label: 'Cash', icon: Banknote, color: '#246B4D' },
-  { key: 'UPI', label: 'UPI', icon: Smartphone, color: '#D99536' },
-  { key: 'CARD', label: 'Card', icon: CreditCard, color: '#4F8B70' },
-  { key: 'OTHER', label: 'Other', icon: Wallet, color: '#B8B2A2' },
+  { key: 'CASH', label: 'Cash', icon: Banknote, color: '#E64A32' },
+  { key: 'UPI', label: 'UPI', icon: Smartphone, color: '#F2B544' },
+  { key: 'CARD', label: 'Card', icon: CreditCard, color: '#302721' },
+  { key: 'OTHER', label: 'Other', icon: Wallet, color: '#B6AA9C' },
 ];
 
 function ShareTooltip({ active, payload }) {
@@ -70,9 +70,9 @@ function ShareTooltip({ active, payload }) {
 
 function RankBadge({ rank }) {
   const styles = {
-    1: 'bg-[#F6E7C4] text-[#7A5210] ring-[#EBD29B]',
-    2: 'bg-[#ECEDEB] text-[#4E5A53] ring-[#D9DCD8]',
-    3: 'bg-[#F3E3D5] text-[#7C4B26] ring-[#E7CDB6]',
+    1: 'bg-amber-soft text-amber-deep ring-[#F2DCB2]',
+    2: 'bg-cream text-ink-soft ring-[#E3D7C6]',
+    3: 'bg-brand-soft text-brand-dark ring-[#F5D2C8]',
   };
   return (
     <span className={cn('tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[13px] font-bold ring-1 ring-inset', styles[rank] || styles[2])}>
@@ -232,7 +232,7 @@ export function SalesPage() {
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted xl:justify-end">
             {rangeLabel ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[#FBFAF7] px-3 py-1.5 font-semibold text-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[#FBF6EE] px-3 py-1.5 font-semibold text-ink">
                 {rangeLabel}
               </span>
             ) : null}
@@ -367,7 +367,7 @@ export function SalesPage() {
                         </PieChart>
                       </ResponsiveContainer>
                       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="tabular font-display text-[34px] leading-none tracking-[-0.02em] text-ink">{totals.totalUnits.toLocaleString('en-IN')}</span>
+                        <span className="tabular text-[34px] font-extrabold leading-none tracking-[-0.03em] text-ink">{totals.totalUnits.toLocaleString('en-IN')}</span>
                         <span className="mt-1.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">units sold</span>
                       </div>
                     </div>
@@ -407,7 +407,7 @@ export function SalesPage() {
                           <li key={row.key}>
                             <div className="flex items-center justify-between gap-3">
                               <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
-                                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cream text-[#5B665F]">
+                                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cream text-ink-soft">
                                   <row.icon className="h-4 w-4" aria-hidden="true" />
                                 </span>
                                 {row.label}
@@ -417,7 +417,7 @@ export function SalesPage() {
                                 <span className="tabular block text-[11px] text-muted">{collected > 0 ? `${row.share.toFixed(row.share === 0 ? 0 : 1)}%` : '0%'}</span>
                               </span>
                             </div>
-                            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#ECEAE2]">
+                            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EFE6D8]">
                               <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${row.share}%`, backgroundColor: row.color }} />
                             </div>
                           </li>
@@ -431,8 +431,8 @@ export function SalesPage() {
                       <p className="tabular mt-1 text-[15px] font-bold text-ink">{formatMoney(totals.discountTotalPaise)}</p>
                     </div>
                     <div className="rounded-2xl bg-amber-soft/60 px-3 py-2.5">
-                      <p className="text-[11.5px] font-medium text-[#8A5A18]">Tax collected</p>
-                      <p className="tabular mt-1 text-[15px] font-bold text-[#7A4C12]">{formatMoney(totals.taxCollectedPaise)}</p>
+                      <p className="text-[11.5px] font-semibold text-amber-deep">Tax collected</p>
+                      <p className="tabular mt-1 text-[15px] font-extrabold text-amber-deep">{formatMoney(totals.taxCollectedPaise)}</p>
                     </div>
                   </div>
                   <p className="mt-3 text-[12px] leading-relaxed text-muted">{data.notes?.collected}</p>
@@ -489,7 +489,7 @@ export function SalesPage() {
                   {data.daily?.length ? (
                     <div className="max-h-[420px] overflow-auto rounded-xl border border-line">
                       <table className="w-full min-w-[520px] border-collapse text-left text-[12.5px]">
-                        <thead className="sticky top-0 z-10 bg-[#FBFAF7] text-[11px] font-bold uppercase tracking-[0.07em] text-muted">
+                        <thead className="sticky top-0 z-10 bg-[#FBF6EE] text-[11px] font-bold uppercase tracking-[0.07em] text-muted">
                           <tr className="border-b border-line">
                             <th scope="col" className="px-3 py-2.5">Date</th>
                             <th scope="col" className="px-3 py-2.5 text-right">Tickets</th>
@@ -511,7 +511,7 @@ export function SalesPage() {
                             </tr>
                           ))}
                         </tbody>
-                        <tfoot className="sticky bottom-0 bg-[#FBFAF7]">
+                        <tfoot className="sticky bottom-0 bg-[#FBF6EE]">
                           <tr className="border-t border-line-strong font-semibold text-ink">
                             <td className="px-3 py-2.5 text-[12px] uppercase tracking-wide text-muted">Total</td>
                             <td className="tabular px-3 py-2.5 text-right">{totals.paidOrderCount}</td>
@@ -531,7 +531,7 @@ export function SalesPage() {
                 <SectionCard title="Dish breakdown" description="Every dish sold in this range, plus active dishes with zero sales." bodyClassName="pt-2">
                   <div className="max-h-[420px] overflow-auto rounded-xl border border-line">
                     <table className="w-full min-w-[420px] border-collapse text-left text-[12.5px]">
-                      <thead className="sticky top-0 z-10 bg-[#FBFAF7] text-[11px] font-bold uppercase tracking-[0.07em] text-muted">
+                      <thead className="sticky top-0 z-10 bg-[#FBF6EE] text-[11px] font-bold uppercase tracking-[0.07em] text-muted">
                         <tr className="border-b border-line">
                           <th scope="col" className="px-3 py-2.5">Dish</th>
                           <th scope="col" className="px-3 py-2.5 text-right">Units</th>
@@ -561,7 +561,7 @@ export function SalesPage() {
                 </SectionCard>
               </div>
 
-              <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBFAF7] px-4 py-3.5 text-[12px] leading-relaxed text-muted">
+              <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-line bg-[#FBF6EE] px-4 py-3.5 text-[12px] leading-relaxed text-muted">
                 <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-amber-deep" aria-hidden="true" />
                 <p>
                   <span className="font-semibold text-ink">How this report is built:</span> {data.notes?.collected} {data.notes?.lowest} The sales PDF exports exactly this range, totals, rankings and unit share.

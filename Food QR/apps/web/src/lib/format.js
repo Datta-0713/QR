@@ -56,7 +56,7 @@ export const SOURCE_LABELS = Object.freeze({
 });
 
 export const FOOD_TYPE_META = Object.freeze({
-  VEG: { label: 'Veg', dot: 'bg-brand', ring: 'ring-brand' },
+  VEG: { label: 'Veg', dot: 'bg-success', ring: 'ring-success' },
   NON_VEG: { label: 'Non-veg', dot: 'bg-danger', ring: 'ring-danger' },
   EGG: { label: 'Egg', dot: 'bg-amber-deep', ring: 'ring-amber-deep' },
   OTHER: { label: 'Other', dot: 'bg-muted', ring: 'ring-muted' },
@@ -169,13 +169,13 @@ export function greetingForNow(timeZone = 'Asia/Kolkata') {
 }
 
 export const DEMO_ART_OPTIONS = Object.freeze([
-  { url: '/demo-images/paneer-tikka.svg', label: 'Tandoori platter' },
-  { url: '/demo-images/dal-makhani.svg', label: 'Dark curry bowl' },
-  { url: '/demo-images/butter-chicken.svg', label: 'Makhani curry' },
-  { url: '/demo-images/chicken-biryani.svg', label: 'Biryani handi' },
-  { url: '/demo-images/butter-naan.svg', label: 'Naan stack' },
-  { url: '/demo-images/lassi.svg', label: 'Lassi glass' },
-  { url: '/demo-images/gulab-jamun.svg', label: 'Gulab jamun' },
-  { url: '/demo-images/phirni.svg', label: 'Phirni bowl' },
+  { url: '/demo-food/paneer-tikka-tandoori-skewers.webp', label: 'Paneer Tikka' },
+  { url: '/demo-food/dal-makhani-bowl.webp', label: 'Dal Makhani' },
+  { url: '/demo-food/butter-chicken-bowl.webp', label: 'Butter Chicken' },
+  { url: '/demo-food/murgh-dum-biryani-handi.webp', label: 'Murgh Dum Biryani' },
+  { url: '/demo-food/butter-naan-basket.webp', label: 'Butter Naan' },
+  { url: '/demo-food/sweet-lassi-bowl.webp', label: 'Sweet Lassi' },
+  { url: '/demo-food/gulab-jamun-bowl.webp', label: 'Gulab Jamun' },
+  { url: '/demo-food/kesar-phirni-bowl.webp', label: 'Kesar Phirni' },
 ]);
 

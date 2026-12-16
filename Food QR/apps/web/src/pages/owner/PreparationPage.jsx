@@ -59,7 +59,7 @@ function StockBar({ prepared, reserved, remaining }) {
   const reservedPct = Math.min(100, (reserved / total) * 100);
   const remainingPct = Math.min(100 - reservedPct, (Math.max(0, remaining) / total) * 100);
   return (
-    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#ECEAE2]" aria-hidden="true">
+    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#EFE6D8]" aria-hidden="true">
       <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${reservedPct}%` }} />
       <div className="h-full bg-amber transition-[width] duration-500" style={{ width: `${remainingPct}%` }} />
     </div>
@@ -164,9 +164,9 @@ function AdjustDialog({ open, onClose, item, presetOutOfStock = false }) {
             { label: 'Standard', value: formatQuantity(standard, unit), tone: 'text-ink' },
             { label: 'Prepared now', value: formatQuantity(item.preparedQuantity, unit), tone: 'text-ink' },
             { label: 'Reserved', value: formatQuantity(reserved, unit), tone: 'text-brand-dark' },
-            { label: 'Remaining', value: formatQuantity(item.remainingQuantity, unit), tone: item.remainingQuantity <= 0 ? 'text-danger' : 'text-[#7A4C12]' },
+            { label: 'Remaining', value: formatQuantity(item.remainingQuantity, unit), tone: item.remainingQuantity <= 0 ? 'text-danger' : 'text-amber-deep' },
           ].map((cell) => (
-            <div key={cell.label} className="rounded-2xl border border-line bg-[#FBFAF7] px-3 py-3">
+            <div key={cell.label} className="rounded-2xl border border-line bg-[#FBF6EE] px-3 py-3">
               <p className="text-[11px] font-medium text-muted">{cell.label}</p>
               <p className={cn('tabular mt-1 text-[14px] font-bold leading-tight', cell.tone)}>{cell.value}</p>
             </div>
@@ -200,7 +200,7 @@ function AdjustDialog({ open, onClose, item, presetOutOfStock = false }) {
               }}
               className="w-36"
             />
-            <span className="rounded-full bg-cream px-2.5 py-1 text-[12px] font-semibold text-[#5B665F]">{unit}</span>
+            <span className="rounded-full bg-cream px-2.5 py-1 text-[12px] font-semibold text-ink-soft">{unit}</span>
             {numeric !== standard ? (
               <Button
                 size="sm"
@@ -215,7 +215,7 @@ function AdjustDialog({ open, onClose, item, presetOutOfStock = false }) {
           </div>
         </Field>
 
-        <div className="rounded-2xl border border-line bg-[#FBFAF7] p-4">
+        <div className="rounded-2xl border border-line bg-[#FBF6EE] p-4">
           <StockBar prepared={quantityValid && !belowReserved ? numeric : item.preparedQuantity} reserved={reserved} remaining={previewRemaining} />
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
             <span className="inline-flex items-center gap-1.5">
@@ -274,13 +274,13 @@ function PrepCard({ item, busy, onAdjust, onQuickToggle }) {
   const adjustedByName = item.adjustedBy?.name || '';
 
   return (
-    <article className={cn('card flex flex-col p-4 sm:p-5', item.manualOutOfStock && 'border-[#EBC7C2] bg-[#FDF9F8]')}>
+    <article className={cn('card flex flex-col p-4 sm:p-5', item.manualOutOfStock && 'border-[#EFCFCB] bg-[#FDF9F8]')}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
           <span
             className={cn(
               'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
-              item.manualOutOfStock ? 'bg-danger-soft text-danger' : out ? 'bg-cream text-muted' : low ? 'bg-amber-soft text-amber-deep' : 'bg-brand-soft text-brand-dark',
+              item.manualOutOfStock ? 'bg-danger-soft text-danger' : out ? 'bg-cream text-muted' : low ? 'bg-amber-soft text-amber-deep' : 'bg-success-soft text-success-dark',
             )}
           >
             <CookingPot className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -289,7 +289,7 @@ function PrepCard({ item, busy, onAdjust, onQuickToggle }) {
             <h2 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{item.name}</h2>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
               <Badge tone="neutral">Base unit: {unit}</Badge>
-              {item.isOverridden ? <Badge tone="info">Today’s override</Badge> : null}
+              {item.isOverridden ? <Badge tone="amber">Today’s override</Badge> : null}
             </div>
           </div>
         </div>
@@ -297,7 +297,7 @@ function PrepCard({ item, busy, onAdjust, onQuickToggle }) {
       </div>
 
       {item.manualOutOfStock ? (
-        <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#F1CFCB] bg-danger-soft/70 px-3 py-2.5 text-[12.5px] leading-relaxed text-[#8F2E28]">
+        <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#EFCFCB] bg-danger-soft/70 px-3 py-2.5 text-[12.5px] leading-relaxed text-danger">
           <CircleX className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
             <p className="font-semibold">Orders are paused for this dish.</p>
@@ -307,22 +307,22 @@ function PrepCard({ item, busy, onAdjust, onQuickToggle }) {
       ) : null}
 
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <div className="rounded-2xl border border-line bg-[#FBFAF7] px-3 py-2.5">
+        <div className="rounded-2xl border border-line bg-[#FBF6EE] px-3 py-2.5">
           <p className="text-[11px] font-medium text-muted">Prepared</p>
           <p className="tabular mt-1 text-[17px] font-bold leading-none text-ink">
             {formatQuantity(prepared, unit)}
           </p>
           <p className="mt-1 text-[10.5px] text-muted">Standard {formatQuantity(item.standardDailyPreparedQuantity, unit)}</p>
         </div>
-        <div className="rounded-2xl border border-[#C9E1D2] bg-brand-soft/50 px-3 py-2.5">
+        <div className="rounded-2xl border border-[#F5D2C8] bg-brand-soft/60 px-3 py-2.5">
           <p className="text-[11px] font-medium text-brand-dark">Reserved</p>
           <p className="tabular mt-1 text-[17px] font-bold leading-none text-brand-dark">{formatQuantity(reserved, unit)}</p>
           <p className="mt-1 text-[10.5px] text-brand-dark/70">By accepted orders</p>
         </div>
-        <div className={cn('rounded-2xl border px-3 py-2.5', remaining <= 0 ? 'border-[#F1CFCB] bg-danger-soft/60' : 'border-[#F0D8AE] bg-amber-soft/60')}>
-          <p className={cn('text-[11px] font-medium', remaining <= 0 ? 'text-[#8F2E28]' : 'text-[#8A5A18]')}>Remaining</p>
-          <p className={cn('tabular mt-1 text-[17px] font-bold leading-none', remaining <= 0 ? 'text-[#8F2E28]' : 'text-[#7A4C12]')}>{formatQuantity(remaining, unit)}</p>
-          <p className={cn('mt-1 text-[10.5px]', remaining <= 0 ? 'text-[#8F2E28]/75' : 'text-[#8A5A18]/80')}>{remaining <= 0 ? 'Nothing left' : 'For new orders'}</p>
+        <div className={cn('rounded-2xl border px-3 py-2.5', remaining <= 0 ? 'border-[#EFCFCB] bg-danger-soft/60' : 'border-[#F0D8AE] bg-amber-soft/70')}>
+          <p className={cn('text-[11px] font-semibold', remaining <= 0 ? 'text-danger' : 'text-amber-deep')}>Remaining</p>
+          <p className={cn('tabular mt-1 text-[20px] font-extrabold leading-none tracking-[-0.02em]', remaining <= 0 ? 'text-danger' : 'text-amber-deep')}>{formatQuantity(remaining, unit)}</p>
+          <p className={cn('mt-1 text-[10.5px]', remaining <= 0 ? 'text-danger/75' : 'text-amber-deep/80')}>{remaining <= 0 ? 'Nothing left' : 'For new orders'}</p>
         </div>
       </div>
 
@@ -485,7 +485,7 @@ export function PreparationPage() {
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Active dishes" value={counts.all} hint="On the menu and on today’s board" icon={CookingPot} tone="ink" />
-            <StatCard label="Fully available" value={counts.available} hint="Plenty left for new orders" icon={CircleCheck} tone="brand" />
+            <StatCard label="Fully available" value={counts.available} hint="Plenty left for new orders" icon={CircleCheck} tone="success" />
             <StatCard label="Low stock" value={counts.low} hint="Three or fewer portions left on a variant" icon={CircleAlert} tone="amber" />
             <StatCard label="Sold out or paused" value={counts.out} hint="Hidden from QR & waiter ordering" icon={TriangleAlert} tone={counts.out > 0 ? 'danger' : 'ink'} />
           </div>

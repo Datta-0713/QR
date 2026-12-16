@@ -54,7 +54,7 @@ npm run dev
 ### Demo data
 
 - Restaurant **Noorbagh Kitchen** (owner Aarav Mehta, `owner@noorbagh.local`).
-- 5 categories and 19 dishes with original SVG artwork in `apps/web/public/demo-images/`. *Laal Maas* and *Tandoori Mushroom* are deliberately never sold in the seeded history so the Sales page always shows zero-sale rows.
+- 5 categories and 19 dishes with free-licensed dish photos (compressed WebP) in `apps/web/public/demo-food/`, credited in `apps/web/public/demo-food/DEMO-IMAGE-SOURCES.md`. *Laal Maas* and *Tandoori Mushroom* are deliberately never sold in the seeded history so the Sales page always shows zero-sale rows.
 - 8 tables: Table 1–6, Terrace 1, Terrace 2.
 - 3 employees: `CHEF01`, `WAIT01`, `WAIT02` (as above).
 - 150 days of `DailySalesSummary` / `DailyItemSales` history before today.
@@ -150,7 +150,7 @@ Food QR/
 │  │  ├─ tests/               unit.spec.js, api.spec.js (Vitest + Supertest + mongodb-memory-server)
 │  │  └─ vitest.config.js
 │  ├─ web/                    Vite + React 19 + Tailwind v4 owner console & public ordering
-│  │  ├─ public/demo-images/  19 original dish SVGs
+│  │  ├─ public/demo-food/    19 free-licensed dish photos (WebP) + sources
 │  │  └─ src/
 │  │     ├─ app/App.jsx       Routes: landing, /owner/*, /q/:token
 │  │     ├─ pages/            LandingPage, owner/* (8 pages + login), public/PublicOrderPage
@@ -162,7 +162,7 @@ Food QR/
 │     ├─ App.js               Auth/token state + role-based navigation
 │     └─ src/                 api, storage (expo-secure-store), realtime, speech (expo-speech),
 │                             screens (Login, Chef, Waiter), components, theme
-├─ scripts/                   seed-demo.js, create-owner.js, generate-dish-art.mjs
+├─ scripts/                   seed-demo.js, create-owner.js
 └─ docs/                      PRODUCT-SPEC, ARCHITECTURE, DATABASE-MODEL, API, SECURITY,
                               DEPLOYMENT-FREE, TEST-PLAN, KNOWN-LIMITATIONS, screenshots/
 ```

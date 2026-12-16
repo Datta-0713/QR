@@ -1,25 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #F7F6F2;
-  --color-surface: #FFFFFF;
-  --color-ink: #202623;
-  --color-muted: #6D756F;
-  --color-brand: #246B4D;
-  --color-brand-dark: #1B543C;
-  --color-brand-soft: #E7F2EB;
-  --color-amber: #D99536;
-  --color-amber-deep: #A96A18;
-  --color-amber-soft: #FFF2DA;
-  --color-danger: #B9433B;
-  --color-danger-soft: #FBEAE8;
-  --color-line: #E5E7E2;
-  --color-line-strong: #CFD5CE;
-  --color-cream: #F0EDE4;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, "Times New Roman", serif;
-  --shadow-card: 0 1px 2px rgba(32, 38, 35, 0.04), 0 6px 18px -12px rgba(32, 38, 35, 0.14);
-  --shadow-lift: 0 2px 4px rgba(32, 38, 35, 0.05), 0 16px 36px -16px rgba(32, 38, 35, 0.22);
+  /* Spice / Market palette — Modern Indian restaurant identity */
+  --color-canvas: #F7F2E9;        /* Parchment */
+  --color-surface: #FFFCF7;       /* Warm White */
+  --color-ink: #211B18;           /* Espresso Ink */
+  --color-ink-soft: #302721;      /* Charcoal Brown */
+  --color-muted: #82776D;         /* Toasted Taupe */
+  --color-stone: #B6AA9C;         /* Muted Stone */
+  --color-cream: #F1E9DB;         /* warm neutral fill */
+  --color-line: #E6DCCE;          /* Warm Border */
+  --color-line-strong: #D5C7B6;   /* stronger warm border */
+
+  --color-brand: #E64A32;         /* Tomato */
+  --color-brand-dark: #B93825;    /* Burnt Paprika */
+  --color-brand-soft: #FBE7E1;    /* tomato wash */
+  --color-amber: #F2B544;         /* Turmeric */
+  --color-amber-deep: #9A5B10;    /* deep turmeric text */
+  --color-amber-soft: #FFF1D6;    /* Warm Butter */
+  --color-butter: #FFF1D6;
+  --color-parchment: #F7F2E9;
+  --color-espresso: #211B18;
+  --color-charcoal: #302721;
+  --color-tomato: #E64A32;
+  --color-paprika: #B93825;
+  --color-turmeric: #F2B544;
+
+  /* Restrained semantics */
+  --color-success: #287A52;
+  --color-success-dark: #1F5E40;
+  --color-success-soft: #E7F2EA;
+  --color-info: #416B8C;
+  --color-info-soft: #EBF2F7;
+  --color-danger: #C43D32;
+  --color-danger-soft: #FAE8E5;
+
+  --font-sans: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, "Times New Roman", serif;
+  --shadow-card: 0 1px 2px rgba(33, 27, 24, 0.04), 0 8px 22px -14px rgba(33, 27, 24, 0.16);
+  --shadow-lift: 0 2px 4px rgba(33, 27, 24, 0.05), 0 20px 44px -18px rgba(33, 27, 24, 0.3);
 }
 
 @layer base {
@@ -30,6 +49,7 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-weight: 450;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -41,7 +61,8 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: #CDE4D6;
+    background: #FFF1D6;
+    color: #211B18;
   }
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {
@@ -58,7 +79,7 @@
   .card {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 1rem;
+    border-radius: 1.125rem;
     box-shadow: var(--shadow-card);
   }
   .input-base {
@@ -73,26 +94,26 @@
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .input-base::placeholder {
-    color: #98A09A;
+    color: #A3978B;
   }
   .input-base:focus {
     outline: none;
     border-color: var(--color-brand);
-    box-shadow: 0 0 0 3px rgba(36, 107, 77, 0.14);
+    box-shadow: 0 0 0 3px rgba(230, 74, 50, 0.16);
   }
   .input-base:disabled {
-    background: #F4F4F1;
+    background: #F2ECE2;
     color: var(--color-muted);
     cursor: not-allowed;
   }
   .input-error {
     border-color: var(--color-danger) !important;
-    box-shadow: 0 0 0 3px rgba(185, 67, 59, 0.12) !important;
+    box-shadow: 0 0 0 3px rgba(196, 61, 50, 0.14) !important;
   }
   .section-label {
     font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
@@ -111,6 +132,10 @@
   }
   .safe-bottom {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .grain-warm {
+    background-image: radial-gradient(rgba(255, 241, 214, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
   }
   .animate-rise {
     animation: rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;

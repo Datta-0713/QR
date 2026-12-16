@@ -20,7 +20,8 @@ import { colors, radius, STATUS_META } from './theme.js';
 const PILL_TONES = {
   neutral: { bg: colors.cream, fg: colors.muted },
   brand: { bg: colors.brandSoft, fg: colors.brandDark },
-  amber: { bg: colors.amberSoft, fg: '#8A5A18' },
+  amber: { bg: colors.amberSoft, fg: colors.amberDeep },
+  success: { bg: colors.successSoft, fg: colors.successDark },
   danger: { bg: colors.dangerSoft, fg: colors.dangerDeep },
   info: { bg: colors.infoSoft, fg: colors.info },
   forest: { bg: colors.forest, fg: colors.creamOnDark },
@@ -188,7 +189,7 @@ export function Field({ label, hint, error, children, style }) {
 export function Input({ invalid = false, style, multiline = false, ...props }) {
   return (
     <TextInput
-      placeholderTextColor="#98A09A"
+      placeholderTextColor="#A3978B"
       multiline={multiline}
       {...props}
       style={[
@@ -251,9 +252,9 @@ export function SwitchRow({ label, description, value, onValueChange, disabled =
 /* -------------------------------------------------------------------------- */
 
 const BANNER_TONES = {
-  info: { bg: colors.infoSoft, border: '#CADCEC', fg: colors.info },
-  amber: { bg: colors.amberSoft, border: colors.amberBorder, fg: '#7A4C12' },
-  success: { bg: colors.brandSoft, border: colors.brandBorder, fg: colors.brandDark },
+  info: { bg: colors.infoSoft, border: '#CEDEEA', fg: colors.info },
+  amber: { bg: colors.amberSoft, border: colors.amberBorder, fg: colors.amberDeep },
+  success: { bg: colors.successSoft, border: colors.successBorder, fg: colors.successDark },
   danger: { bg: colors.dangerSoft, border: colors.dangerBorder, fg: colors.dangerDeep },
   neutral: { bg: colors.cream, border: colors.line, fg: colors.inkSoft },
 };
@@ -385,11 +386,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonSmall: { minHeight: 36, paddingHorizontal: 12, borderRadius: 11 },
-  buttonCompact: { minHeight: 32, paddingHorizontal: 10, borderRadius: 10 },
+  buttonSmall: { minHeight: 44, paddingHorizontal: 14, borderRadius: 12 },
+  buttonCompact: { minHeight: 36, paddingHorizontal: 10, borderRadius: 10 },
   buttonText: { fontSize: 15, fontWeight: '700' },
   buttonTextSmall: { fontSize: 13 },
   chip: {
+    minHeight: 40,
+    justifyContent: 'center',
     paddingHorizontal: 13,
     paddingVertical: 8,
     borderRadius: radius.pill,
@@ -407,8 +410,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     padding: 3,
   },
-  segmentedItem: { flex: 1, minHeight: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  segmentedItemActive: { backgroundColor: colors.surface, shadowColor: '#202623', shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  segmentedItem: { flex: 1, minHeight: 42, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  segmentedItemActive: { backgroundColor: colors.surface, shadowColor: '#211B18', shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   segmentedText: { fontSize: 13.5, fontWeight: '600', color: colors.muted },
   segmentedTextActive: { color: colors.ink, fontWeight: '800' },
   fieldLabel: { fontSize: 12.5, fontWeight: '700', color: colors.ink, marginBottom: 6 },
@@ -436,7 +439,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     padding: 3,
   },
-  stepperButton: { width: 32, height: 32, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  stepperButton: { width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   stepperGlyph: { fontSize: 19, fontWeight: '700', color: colors.brandDark, lineHeight: 22 },
   stepperValue: { minWidth: 28, textAlign: 'center', fontSize: 14.5, fontWeight: '800', color: colors.ink },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 4 },
@@ -459,13 +462,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     paddingVertical: 34,
   },
-  emptyMark: { width: 44, height: 44, borderRadius: 15, backgroundColor: colors.brandSoft, alignItems: 'center', justifyContent: 'center' },
+  emptyMark: { width: 44, height: 44, borderRadius: 15, backgroundColor: colors.amberSoft, alignItems: 'center', justifyContent: 'center' },
   emptyMarkText: { fontSize: 20, fontWeight: '800', color: colors.brandDark },
   emptyTitle: { marginTop: 12, fontSize: 16, fontWeight: '800', color: colors.ink, textAlign: 'center' },
   emptyMessage: { marginTop: 5, fontSize: 13, lineHeight: 19, color: colors.muted, textAlign: 'center', maxWidth: 290 },
-  stockBar: { height: 8, borderRadius: 4, backgroundColor: '#ECEAE2', overflow: 'hidden', flexDirection: 'row' },
+  stockBar: { height: 8, borderRadius: 4, backgroundColor: '#EFE6D8', overflow: 'hidden', flexDirection: 'row' },
   sheetRoot: { flex: 1, justifyContent: 'flex-end' },
-  sheetBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(27, 35, 32, 0.45)' },
+  sheetBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(33, 27, 24, 0.55)' },
   sheetPanel: {
     backgroundColor: colors.surfaceMuted,
     borderTopLeftRadius: radius.sheet,

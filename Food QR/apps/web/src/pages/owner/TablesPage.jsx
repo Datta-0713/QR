@@ -115,16 +115,16 @@ function printQr(table, settings) {
 <title>${label} · Food QR</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #202623; background: #fff; }
-  .sheet { width: 420px; margin: 24px auto; padding: 30px 28px 26px; border: 1px solid #E5E7E2; border-radius: 26px; text-align: center; }
-  .brand { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #246B4D; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #211B18; background: #fff; }
+  .sheet { width: 420px; margin: 24px auto; padding: 30px 28px 26px; border: 1px solid #E6DCCE; border-radius: 26px; text-align: center; }
+  .brand { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #B93825; }
   h1 { margin: 8px 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 600; letter-spacing: -.01em; }
-  .addr { margin: 0; font-size: 12px; color: #6D756F; }
-  .qr { margin: 20px auto 16px; width: 250px; height: 250px; padding: 10px; border: 1px solid #E5E7E2; border-radius: 20px; background: #fff; }
+  .addr { margin: 0; font-size: 12px; color: #82776D; }
+  .qr { margin: 20px auto 16px; width: 250px; height: 250px; padding: 10px; border: 1px solid #E6DCCE; border-radius: 20px; background: #fff; }
   .qr img { width: 100%; height: 100%; display: block; }
-  .table { display: inline-block; padding: 8px 22px; border-radius: 999px; background: #163329; color: #F4EFE2; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
-  .hint { margin: 14px 0 0; font-size: 13px; color: #4E5A53; line-height: 1.5; }
-  .url { margin: 8px 0 0; font-size: 10.5px; color: #8A938C; word-break: break-all; }
+  .table { display: inline-block; padding: 8px 22px; border-radius: 999px; background: #211B18; color: #FFF1D6; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  .hint { margin: 14px 0 0; font-size: 13px; color: #302721; line-height: 1.5; }
+  .url { margin: 8px 0 0; font-size: 10.5px; color: #A3978B; word-break: break-all; }
   @media print { .sheet { border: none; margin: 0 auto; } @page { margin: 14mm; } }
 </style>
 </head>
@@ -279,10 +279,10 @@ function TableCard({ table, settings, index, pngBusy, onEdit, onDelete, onRegene
   };
 
   return (
-    <article className={cn('card flex flex-col overflow-hidden', !active && 'border-dashed bg-[#FBFAF7]')}>
+    <article className={cn('card flex flex-col overflow-hidden', !active && 'border-dashed bg-[#FBF6EE]')}>
       <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3.5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream font-display text-[15px] font-semibold text-[#5B665F]">
+          <span className="tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-butter text-[14px] font-extrabold text-brand-dark">
             {index + 1}
           </span>
           <div className="min-w-0">
@@ -302,12 +302,12 @@ function TableCard({ table, settings, index, pngBusy, onEdit, onDelete, onRegene
       <div className="flex flex-1 flex-col items-center px-4 py-5">
         {hasQr ? (
           <>
-            <div className="rounded-[22px] border border-line bg-white p-3 shadow-card">
+            <div className="rounded-[22px] border border-line bg-white p-3 shadow-[0_10px_28px_-18px_rgba(33,27,24,.35)]">
               <img src={table.qrDataUrl} alt={`QR code for ${table.label}`} className="h-[176px] w-[176px]" />
             </div>
             <p className="mt-3 text-center text-[12px] text-muted">Guests scan to open today’s menu & order.</p>
-            <div className="mt-3 flex w-full items-center gap-1.5 rounded-xl border border-line bg-[#FBFAF7] py-1.5 pl-3 pr-1">
-              <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[#4E5A53]" title={table.publicUrl}>
+            <div className="mt-3 flex w-full items-center gap-1.5 rounded-xl border border-line bg-[#FBF6EE] py-1.5 pl-3 pr-1">
+              <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink-soft" title={table.publicUrl}>
                 {table.publicUrl}
               </span>
               <a
@@ -327,7 +327,7 @@ function TableCard({ table, settings, index, pngBusy, onEdit, onDelete, onRegene
                 aria-label={`Copy link for ${table.label}`}
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-cream hover:text-ink"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
               </button>
             </div>
 
@@ -347,7 +347,7 @@ function TableCard({ table, settings, index, pngBusy, onEdit, onDelete, onRegene
             </div>
           </>
         ) : (
-          <div className="flex w-full flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-white/50 px-5 py-10 text-center">
+          <div className="flex w-full flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-[#FBF6EE]/70 px-5 py-10 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cream text-muted">
               <QrCode className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -362,7 +362,7 @@ function TableCard({ table, settings, index, pngBusy, onEdit, onDelete, onRegene
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-[#FBFAF7] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-[#FBF6EE] px-4 py-3">
         <span className="text-[11.5px] text-muted">
           {table.qrRotatedAt ? `QR issued ${formatDateTime(table.qrRotatedAt)}` : `Added ${formatDateLabel(new Date(table.createdAt).toISOString().slice(0, 10))}`}
         </span>

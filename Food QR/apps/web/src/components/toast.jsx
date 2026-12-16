@@ -5,9 +5,9 @@ import { cn } from '../lib/format.js';
 const ToastContext = createContext(null);
 
 const TONES = {
-  success: { icon: Check, className: 'border-[#BFDACB] bg-[#F0F8F3] text-[#173F2F]', iconClass: 'bg-brand text-white' },
-  error: { icon: AlertTriangle, className: 'border-[#EBC7C2] bg-[#FDF4F3] text-[#7C2B25]', iconClass: 'bg-danger text-white' },
-  info: { icon: Info, className: 'border-line-strong bg-surface text-ink', iconClass: 'bg-cream text-ink' },
+  success: { icon: Check, className: 'border-[#C7DFD0] bg-success-soft text-success-dark', iconClass: 'bg-success text-white' },
+  error: { icon: AlertTriangle, className: 'border-[#EFCFCB] bg-danger-soft text-[#7C2B25]', iconClass: 'bg-danger text-white' },
+  info: { icon: Info, className: 'border-line-strong bg-surface text-ink', iconClass: 'bg-butter text-brand-dark' },
 };
 
 export function ToastProvider({ children }) {

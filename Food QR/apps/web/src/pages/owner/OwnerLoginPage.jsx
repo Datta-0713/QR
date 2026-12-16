@@ -1,46 +1,38 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, ChefHat, Eye, EyeOff, Leaf, LockKeyhole, ReceiptText, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ChefHat, Eye, EyeOff, Flame, LockKeyhole, ReceiptText, ShieldCheck, Sparkles } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api.js';
 import { BrandMark, Button, Field, InlineAlert, Input, Spinner } from '../../components/ui.jsx';
 import { useToast } from '../../components/toast.jsx';
 
 function BrandPanel() {
   return (
-    <aside className="relative hidden overflow-hidden bg-[#163329] text-[#F3EDDF] lg:flex lg:flex-col lg:justify-between lg:p-12">
+    <aside className="relative hidden overflow-hidden bg-espresso text-butter lg:flex lg:flex-col lg:justify-between lg:p-12">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#2E7A59]/40 blur-3xl" />
-        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-[#D99536]/20 blur-3xl" />
-        <svg className="absolute inset-0 h-full w-full opacity-[0.07]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="leafgrid" width="56" height="56" patternUnits="userSpaceOnUse">
-              <path d="M8 40c12-18 30-20 40-12-8 16-26 20-40 12Z" fill="none" stroke="#F3EDDF" strokeWidth="1.2" />
-              <circle cx="48" cy="10" r="1.6" fill="#F3EDDF" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#leafgrid)" />
-        </svg>
+        <div className="grain-warm absolute inset-0 opacity-60" />
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand/25 blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-amber/[0.12] blur-3xl" />
       </div>
 
       <div className="relative">
         <div className="flex items-center gap-3">
           <BrandMark size="lg" />
           <div>
-            <p className="font-display text-2xl leading-none tracking-[-0.01em]">Food QR</p>
-            <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.16em] text-[#B9CDBF]">Restaurant service, simplified</p>
+            <p className="text-2xl font-extrabold leading-none tracking-[-0.02em] text-butter">Food QR</p>
+            <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#B5A493]">Restaurant service, simplified</p>
           </div>
         </div>
       </div>
 
       <div className="relative my-10 max-w-md">
-        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[12px] font-semibold text-[#D8E7DC]">
-          <Leaf className="h-3.5 w-3.5 text-[#E5B567]" aria-hidden="true" /> One calm place for the whole service
+        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[12px] font-semibold text-butter/90">
+          <Flame className="h-3.5 w-3.5 text-amber" aria-hidden="true" /> One calm place for the whole service
         </p>
-        <h2 className="font-display text-[42px] leading-[1.08] tracking-[-0.02em] xl:text-[48px]">
+        <h2 className="text-[40px] font-extrabold leading-[1.06] tracking-[-0.03em] text-butter xl:text-[46px]">
           Run the dining room, not the chaos.
         </h2>
-        <p className="mt-5 text-[15px] leading-relaxed text-[#C6D6CA]">
+        <p className="mt-5 text-[15px] leading-relaxed text-[#CDBFB1]">
           Guests scan the table QR, the kitchen sees every ticket, waiters edit before the stove starts, and you settle only the tickets you select.
         </p>
 
@@ -51,19 +43,19 @@ function BrandPanel() {
             { icon: Sparkles, title: 'Daily prepared-dish limits', text: 'Set how much is prepared today; reservations are atomic.' },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5 backdrop-blur-sm">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#E7BC74]">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber">
                 <item.icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[#F6F1E6]">{item.title}</p>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#B8CCC0]">{item.text}</p>
+                <p className="text-sm font-semibold text-butter">{item.title}</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#CDBFB1]">{item.text}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="relative flex items-center gap-2 text-[12.5px] text-[#9FB6A8]">
+      <div className="relative flex items-center gap-2 text-[12.5px] text-[#B5A493]">
         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
         Single-restaurant workspace · No customer accounts · No payment gateway
       </div>
@@ -155,7 +147,7 @@ export function OwnerLoginPage() {
         <div className="mb-8 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-2.5">
             <BrandMark />
-            <span className="font-display text-xl tracking-[-0.01em] text-ink">Food QR</span>
+            <span className="text-xl font-extrabold tracking-[-0.02em] text-ink">Food QR</span>
           </div>
           <span className="rounded-full bg-cream px-3 py-1 text-[11.5px] font-semibold text-muted">Owner console</span>
         </div>
@@ -178,7 +170,7 @@ export function OwnerLoginPage() {
           ) : (
             <>
               <p className="section-label mb-3">{setupMode ? 'First-time setup' : 'Owner console'}</p>
-              <h1 className="font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[40px]">
+              <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[38px]">
                 {setupMode ? 'Set up your restaurant.' : 'Welcome back.'}
               </h1>
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
@@ -256,7 +248,7 @@ export function OwnerLoginPage() {
                   There is no public sign-up. This setup screen disappears as soon as the owner account exists.
                 </p>
               ) : (
-                <p className="mt-6 rounded-xl border border-line bg-white/60 px-3.5 py-3 text-[12.5px] leading-relaxed text-muted">
+                <p className="mt-6 rounded-xl border border-line bg-surface/70 px-3.5 py-3 text-[12.5px] leading-relaxed text-muted">
                   <span className="font-semibold text-ink">Staff?</span> Chefs and waiters use the Food QR employee app with their employee code and 6-digit PIN — not this screen.
                 </p>
               )}

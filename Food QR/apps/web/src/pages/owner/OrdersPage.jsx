@@ -117,16 +117,16 @@ function OrderCard({ order, selected, onToggle, onReceipt, receiptBusy }) {
       className={cn(
         'relative flex flex-col rounded-2xl border p-4 shadow-card transition sm:p-5',
         paid
-          ? 'border-[#BFDACB] bg-[#F5FAF6]'
+          ? 'border-[#C7DFD0] bg-success-soft/45'
           : selected
-            ? 'border-brand bg-[#F7FBF8] ring-2 ring-brand/25'
+            ? 'border-brand bg-[#FFF9F5] ring-2 ring-brand/25'
             : 'border-line bg-surface',
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
           {paid ? (
-            <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-brand text-white" aria-hidden="true">
+            <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-success text-white" aria-hidden="true">
               <Check className="h-3 w-3" />
             </span>
           ) : (
@@ -136,7 +136,7 @@ function OrderCard({ order, selected, onToggle, onReceipt, receiptBusy }) {
               checked={selected}
               onChange={() => onToggle(order)}
               aria-label={`Select ticket ${order.orderNumber}`}
-              className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#246B4D]"
+              className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#E64A32]"
             />
           )}
           <div className="min-w-0">
@@ -166,7 +166,7 @@ function OrderCard({ order, selected, onToggle, onReceipt, receiptBusy }) {
       </div>
 
       {order.note ? (
-        <p className="mt-3 rounded-xl bg-amber-soft/70 px-3 py-2 text-[12.5px] leading-relaxed text-[#6F4610]">
+        <p className="mt-3 rounded-xl bg-amber-soft/80 px-3 py-2 text-[12.5px] leading-relaxed text-[#7A4A10]">
           <span className="font-semibold">Guest note:</span> {order.note}
         </p>
       ) : null}
@@ -378,7 +378,7 @@ function ManualOrderDialog({ open, onClose }) {
                 const activeVariants = item.variants.filter((variant) => variant.active !== false);
                 if (!activeVariants.length) return null;
                 return (
-                  <div key={item.id} className="rounded-2xl border border-line bg-[#FBFAF7] px-3.5 py-3">
+                  <div key={item.id} className="rounded-2xl border border-line bg-[#FBF6EE] px-3.5 py-3">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[13.5px] font-semibold leading-snug text-ink">{item.name}</p>
                       <span className="shrink-0 rounded-full bg-cream px-2 py-0.5 text-[10.5px] font-medium text-muted">{item.stockUnit}</span>
@@ -389,7 +389,7 @@ function ManualOrderDialog({ open, onClose }) {
                         const quantity = cart[key]?.quantity || 0;
                         return (
                           <div key={variant.id} className="flex items-center justify-between gap-2">
-                            <span className="min-w-0 truncate text-[12.5px] text-[#4E5A53]">
+                            <span className="min-w-0 truncate text-[12.5px] text-ink-soft">
                               {variant.name} <span className="tabular font-semibold text-ink">· {formatMoney(variant.pricePaise)}</span>
                             </span>
                             {quantity > 0 ? (
@@ -398,7 +398,7 @@ function ManualOrderDialog({ open, onClose }) {
                               <button
                                 type="button"
                                 onClick={() => setQuantity(item, variant, 1)}
-                                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[#C9E1D2] bg-brand-soft px-2.5 text-[12px] font-semibold text-brand-dark transition hover:bg-[#d9ebdf]"
+                                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[#F5D2C8] bg-brand-soft px-2.5 text-[12px] font-semibold text-brand-dark transition hover:bg-[#f7d9d1]"
                               >
                                 <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Add
                               </button>
@@ -414,7 +414,7 @@ function ManualOrderDialog({ open, onClose }) {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-line bg-[#FBFAF7] p-4">
+        <div className="min-w-0 rounded-2xl border border-line bg-[#FBF6EE] p-4">
           <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-muted">Order summary</h3>
           {lines.length === 0 ? (
             <div className="mt-4 rounded-xl border border-dashed border-line-strong px-4 py-8 text-center">
@@ -492,7 +492,7 @@ function SettleDialog({ open, onClose, tableLabel, orders, submitting, error, on
           {error}
         </InlineAlert>
       ) : null}
-      <div className="rounded-2xl border border-line bg-[#FBFAF7] p-4">
+      <div className="rounded-2xl border border-line bg-[#FBF6EE] p-4">
         <ul className="space-y-2">
           {orders.map((order) => (
             <li key={order.id} className="flex items-center justify-between gap-3 text-[13.5px]">
@@ -506,7 +506,7 @@ function SettleDialog({ open, onClose, tableLabel, orders, submitting, error, on
         </ul>
         <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
           <span className="text-[13.5px] font-semibold text-ink">Total to collect</span>
-          <span className="tabular font-display text-[22px] font-semibold leading-none text-ink">{formatMoney(total)}</span>
+          <span className="tabular text-[22px] font-extrabold leading-none text-ink">{formatMoney(total)}</span>
         </div>
       </div>
 
@@ -523,7 +523,7 @@ function SettleDialog({ open, onClose, tableLabel, orders, submitting, error, on
                   active ? 'border-brand bg-brand-soft/70 ring-1 ring-brand' : 'border-line bg-surface hover:bg-cream/50',
                 )}
               >
-                <input type="radio" name="payment-method" value={choice.value} checked={active} onChange={() => setMethod(choice.value)} className="mt-1 h-4 w-4 accent-[#246B4D]" />
+                <input type="radio" name="payment-method" value={choice.value} checked={active} onChange={() => setMethod(choice.value)} className="mt-1 h-4 w-4 accent-[#E64A32]" />
                 <span className="min-w-0">
                   <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
                     <choice.icon className="h-4 w-4 text-muted" aria-hidden="true" />
@@ -577,7 +577,7 @@ function ReceiptPromptDialog({ prompt, onClose, onReceipt, busyId, gstInvoice })
         </>
       }
     >
-      <ul className="divide-y divide-line rounded-2xl border border-line bg-[#FBFAF7] px-4">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-[#FBF6EE] px-4">
         {orders.map((order) => (
           <li key={order.id} className="flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
@@ -793,7 +793,7 @@ export function OrdersPage() {
       <PageHeader
         eyebrow="Orders"
         title="Today’s tickets"
-        description="Every checkout is its own ticket, grouped by table. Paid tickets stay visible in green; only the unpaid tickets you tick are settled."
+        description="Every checkout is its own ticket, grouped by table. Paid tickets stay visible with a calm green marker; only the unpaid tickets you tick are settled."
         actions={
           <>
             <Button variant="secondary" icon={RefreshCw} onClick={() => refresh()} loading={ordersQuery.isFetching && !ordersQuery.isLoading}>
@@ -885,7 +885,7 @@ export function OrdersPage() {
             <section key={group.tableId} aria-label={`Tickets for ${group.tableLabel}`}>
               <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="font-display text-[24px] leading-none tracking-[-0.01em] text-ink">{group.tableLabel}</h2>
+                  <h2 className="text-[22px] font-extrabold leading-none tracking-[-0.02em] text-ink">{group.tableLabel}</h2>
                   <Badge tone="neutral">
                     {group.orders.length} {group.orders.length === 1 ? 'ticket' : 'tickets'}
                   </Badge>
@@ -914,16 +914,16 @@ export function OrdersPage() {
 
       {selection.ids.length > 0 ? (
         <div className="no-print fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 lg:left-[calc(50%+134px)]">
-          <div className="animate-rise flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#163329] px-4 py-3 text-[#F4EFE2] shadow-lift">
+          <div className="animate-rise flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-espresso px-4 py-3 text-butter shadow-lift">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#E7BC74]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber">
                 <Receipt className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <p className="truncate text-[13px] font-semibold">
                   {selection.ids.length} {selection.ids.length === 1 ? 'ticket' : 'tickets'} · {selectedTableLabel}
                 </p>
-                <p className="tabular text-[12px] text-[#B9CDBF]">{formatMoney(selectedTotal)} selected</p>
+                <p className="tabular text-[12px] text-[#C9B9A6]">{formatMoney(selectedTotal)} selected</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -931,7 +931,7 @@ export function OrdersPage() {
                 type="button"
                 onClick={() => setSelection({ tableId: null, ids: [] })}
                 aria-label="Clear selection"
-                className="flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[12.5px] font-semibold text-[#C3D5C9] transition hover:bg-white/10 hover:text-white"
+                className="flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[12.5px] font-semibold text-[#D7C9BA] transition hover:bg-white/10 hover:text-butter"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 Clear
@@ -939,7 +939,7 @@ export function OrdersPage() {
               <button
                 type="button"
                 onClick={openSettle}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#F4EDDD] px-4 text-[13.5px] font-bold text-[#163329] transition hover:bg-white"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-butter px-4 text-[13.5px] font-bold text-espresso transition hover:bg-white"
               >
                 Settle selected
               </button>

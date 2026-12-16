@@ -177,7 +177,7 @@ export function LoginScreen({ initialNotice = '', onSignedIn }) {
 
           <Button
             label={submitting ? `Signing in as ${selectedRole.title.toLowerCase()}…` : `Sign in as ${selectedRole.title}`}
-            variant="dark"
+            variant="primary"
             loading={submitting}
             disabled={submitting}
             onPress={submit}
@@ -220,19 +220,21 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 13,
-    backgroundColor: colors.forestMid,
+    backgroundColor: colors.brand,
     borderWidth: 1,
-    borderColor: 'rgba(244,239,226,0.18)',
+    borderColor: 'rgba(255,241,214,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandLeaf: {
-    width: 18,
-    height: 18,
-    backgroundColor: '#E1A54A',
-    borderTopLeftRadius: 16,
-    borderBottomRightRadius: 16,
-    transform: [{ rotate: '-10deg' }],
+    width: 15,
+    height: 20,
+    backgroundColor: colors.creamOnDark,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 4,
+    transform: [{ rotate: '8deg' }],
   },
   brandName: { fontSize: 16, fontWeight: '800', color: colors.creamOnDark, letterSpacing: 0.2 },
   brandTag: { fontSize: 10, fontWeight: '800', color: colors.mistOnDark, letterSpacing: 1.8, marginTop: 1 },
@@ -248,7 +250,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 20,
     paddingBottom: 20,
-    shadowColor: '#202623',
+    shadowColor: '#211B18',
     shadowOpacity: 0.1,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 8 },

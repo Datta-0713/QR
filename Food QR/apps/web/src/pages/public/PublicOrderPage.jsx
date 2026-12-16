@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
-  Check,
   CheckCircle2,
   ChefHat,
   ConciergeBell,
@@ -62,8 +61,8 @@ function variantStockLabel(item, variant) {
 
 function PublicShell({ children }) {
   return (
-    <div className="min-h-dvh bg-[#F5F2EB] text-ink">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[320px] bg-[radial-gradient(120%_100%_at_50%_0%,#E7EFE7_0%,rgba(245,242,235,0)_72%)]" aria-hidden="true" />
+    <div className="min-h-dvh bg-canvas text-ink">
+      <div className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[300px] bg-[radial-gradient(120%_100%_at_50%_0%,rgba(242,181,68,.18)_0%,rgba(247,242,233,0)_72%)]" aria-hidden="true" />
       <div className="relative z-10">{children}</div>
     </div>
   );
@@ -80,17 +79,16 @@ function PublicLoading() {
             <div className="h-3 w-24 animate-pulse rounded-full bg-cream/80" />
           </div>
         </div>
-        <div className="mt-7 h-36 animate-pulse rounded-[26px] bg-white/70" />
         <div className="mt-5 flex gap-2">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-9 w-20 animate-pulse rounded-full bg-white/80" />
+            <div key={i} className="h-9 w-20 animate-pulse rounded-full bg-surface" />
           ))}
         </div>
         <div className="mt-6 space-y-3.5">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex gap-4 rounded-3xl border border-line bg-white p-4">
-              <div className="h-24 w-24 shrink-0 animate-pulse rounded-2xl bg-cream" />
-              <div className="flex-1 space-y-2.5 py-1">
+            <div key={i} className="overflow-hidden rounded-3xl border border-line bg-surface">
+              <div className="h-40 w-full animate-pulse bg-cream" />
+              <div className="space-y-2.5 p-4">
                 <div className="h-4 w-36 animate-pulse rounded-full bg-cream" />
                 <div className="h-3 w-full animate-pulse rounded-full bg-cream/75" />
                 <div className="h-3 w-2/3 animate-pulse rounded-full bg-cream/75" />
@@ -110,11 +108,11 @@ function InvalidQrScreen() {
   return (
     <PublicShell>
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-5 py-12 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-muted shadow-card ring-1 ring-line">
+        <span className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-butter text-brand-dark shadow-card ring-1 ring-[#EFDDBE]">
           <QrCode className="h-7 w-7" aria-hidden="true" />
         </span>
         <p className="section-label mt-6">Table QR</p>
-        <h1 className="mt-2 font-display text-[32px] leading-[1.08] tracking-[-0.02em] text-ink">This QR code isn’t active</h1>
+        <h1 className="mt-2 text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">This QR code isn’t active</h1>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           The card you scanned may be from an older print, or ordering for this table is paused right now.
         </p>
@@ -124,7 +122,7 @@ function InvalidQrScreen() {
             'Ask a staff member for a fresh QR card — each table has its own code.',
             'If a code was recently replaced, the old print stops working immediately.',
           ].map((step, index) => (
-            <li key={step} className="flex items-start gap-3 rounded-2xl border border-line bg-white px-4 py-3 text-[13px] leading-relaxed text-[#4E5A53] shadow-card">
+            <li key={step} className="flex items-start gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-[13px] leading-relaxed text-ink-soft shadow-card">
               <span className="tabular mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[11px] font-bold text-brand-dark">
                 {index + 1}
               </span>
@@ -202,7 +200,7 @@ function CartSheet({
         type="button"
         aria-label="Close your order"
         tabIndex={-1}
-        className="absolute inset-0 animate-fade cursor-default bg-[#1B2320]/45 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade cursor-default bg-[#211B18]/55 backdrop-blur-[2px]"
         onClick={() => {
           if (!submitting) onClose();
         }}
@@ -212,12 +210,12 @@ function CartSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-sheet-title"
-        className="relative flex max-h-[90dvh] w-full animate-rise flex-col overflow-hidden rounded-t-[28px] border border-line bg-[#FBFAF7] shadow-lift sm:max-w-lg sm:rounded-[28px]"
+        className="relative flex max-h-[90dvh] w-full animate-rise flex-col overflow-hidden rounded-t-[28px] border border-line bg-surface shadow-lift sm:max-w-lg sm:rounded-[28px]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-line bg-white px-5 pb-4 pt-5">
+        <div className="flex items-start justify-between gap-3 border-b border-line bg-surface px-5 pb-4 pt-5">
           <div className="min-w-0">
             <p className="section-label">Your order</p>
-            <h2 id="cart-sheet-title" className="mt-1 font-display text-[24px] leading-none tracking-[-0.015em] text-ink">
+            <h2 id="cart-sheet-title" className="mt-1 text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
               {count === 1 ? '1 dish' : `${count} dishes`} for {tableLabel}
             </h2>
             <p className="mt-1.5 truncate text-[12px] text-muted">{restaurantName}</p>
@@ -230,7 +228,7 @@ function CartSheet({
             }}
             disabled={submitting}
             aria-label="Close your order"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-muted transition hover:bg-cream hover:text-ink disabled:opacity-50"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:bg-cream hover:text-ink disabled:opacity-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -340,10 +338,10 @@ function CartSheet({
         </div>
 
         {lines.length > 0 ? (
-          <div className="safe-bottom border-t border-line bg-white px-5 pb-4 pt-4">
+          <div className="safe-bottom border-t border-line bg-surface px-5 pb-4 pt-4">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[13px] font-medium text-muted">Estimated total</span>
-              <span className="tabular font-display text-[26px] leading-none tracking-[-0.015em] text-ink">{formatMoney(totalPaise)}</span>
+              <span className="tabular text-[26px] font-extrabold leading-none tracking-[-0.02em] text-ink">{formatMoney(totalPaise)}</span>
             </div>
             {taxNote ? <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{taxNote}</p> : null}
             {!online ? (
@@ -372,20 +370,20 @@ function ConfirmationScreen({ order, restaurant, tableLabel, onOrderMore }) {
   return (
     <PublicShell>
       <main className="mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="animate-rise overflow-hidden rounded-[30px] border border-line bg-white shadow-lift">
-          <div className="relative overflow-hidden bg-[#163329] px-6 pb-7 pt-7 text-[#F4EFE2] sm:px-8">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#2F7A59]/50 blur-2xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-[#D99536]/25 blur-2xl" aria-hidden="true" />
+        <div className="animate-rise overflow-hidden rounded-[30px] border border-line bg-surface shadow-lift">
+          <div className="grain-warm relative overflow-hidden bg-espresso px-6 pb-7 pt-7 text-butter sm:px-8">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-brand/25 blur-2xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-amber/[0.12] blur-2xl" aria-hidden="true" />
             <div className="relative">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/12 text-[#F6E7C4] ring-1 ring-white/15">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-amber ring-1 ring-white/15">
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#BFDCCB]">Ticket {order.orderNumber}</p>
-              <h1 className="mt-2 font-display text-[34px] leading-[1.05] tracking-[-0.02em] sm:text-[40px]">
+              <p className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-amber">Ticket {order.orderNumber}</p>
+              <h1 className="mt-2 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[40px]">
                 Your ticket is with the team
               </h1>
-              <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#D9E5DC]">
-                {restaurant?.name || 'The kitchen'} has received your order for <span className="font-semibold text-white">{order.tableLabel || tableLabel}</span>. Sit back — we’ll bring it to your table.
+              <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#CDBFB1]">
+                {restaurant?.name || 'The kitchen'} has received your order for <span className="font-semibold text-butter">{order.tableLabel || tableLabel}</span>. Sit back — we’ll bring it to your table.
               </p>
             </div>
           </div>
@@ -397,7 +395,7 @@ function ConfirmationScreen({ order, restaurant, tableLabel, onOrderMore }) {
                 { icon: ConciergeBell, label: 'Service', copy: `To ${order.tableLabel || tableLabel}` },
                 { icon: Receipt, label: 'Payment', copy: 'At the table' },
               ].map((step) => (
-                <div key={step.label} className="rounded-2xl border border-line bg-[#FBFAF7] px-3 py-3">
+                <div key={step.label} className="rounded-2xl border border-line bg-[#FBF6EE] px-3 py-3">
                   <step.icon className="h-4 w-4 text-brand" aria-hidden="true" />
                   <p className="mt-2 text-[12px] font-bold text-ink">{step.label}</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-muted">{step.copy}</p>
@@ -423,14 +421,14 @@ function ConfirmationScreen({ order, restaurant, tableLabel, onOrderMore }) {
             </ul>
 
             {order.note ? (
-              <p className="mt-1 rounded-xl border border-line bg-[#FBFAF7] px-3 py-2.5 text-[12.5px] leading-relaxed text-[#4E5A53]">
+              <p className="mt-1 rounded-xl border border-line bg-[#FBF6EE] px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-soft">
                 <span className="font-semibold text-ink">Order note:</span> “{order.note}”
               </p>
             ) : null}
 
             <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-4">
               <span className="text-[13.5px] font-semibold text-muted">Total</span>
-              <span className="tabular font-display text-[28px] leading-none tracking-[-0.015em] text-ink">{formatMoney(order.totalPaise)}</span>
+              <span className="tabular text-[28px] font-extrabold leading-none tracking-[-0.02em] text-ink">{formatMoney(order.totalPaise)}</span>
             </div>
             {order.taxPaise > 0 ? <p className="mt-1 text-right text-[11.5px] text-muted">Includes {formatMoney(order.taxPaise)} tax</p> : null}
 
@@ -712,11 +710,11 @@ export function PublicOrderPage() {
     return (
       <PublicShell>
         <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-5 py-12 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-muted shadow-card ring-1 ring-line">
+          <span className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-butter text-brand-dark shadow-card ring-1 ring-[#EFDDBE]">
             <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
           </span>
           <p className="section-label mt-6">Menu unavailable</p>
-          <h1 className="mt-2 font-display text-[30px] leading-[1.08] tracking-[-0.02em] text-ink">
+          <h1 className="mt-2 text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
             {online ? 'We couldn’t open the menu just now' : 'You’re offline'}
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
@@ -745,8 +743,8 @@ export function PublicOrderPage() {
 
   return (
     <PublicShell>
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-[#F5F2EB]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-2 pt-2.5 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-line/90 bg-canvas/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 pb-2 pt-2.5 sm:px-6">
           {restaurant.logo?.secureUrl ? (
             <img
               src={restaurant.logo.secureUrl}
@@ -757,18 +755,16 @@ export function PublicOrderPage() {
             <BrandMark size="sm" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-bold leading-tight tracking-[-0.01em] text-ink">{restaurant.name || 'Restaurant'}</p>
-            <p className="truncate text-[11.5px] text-muted">
-              {formatDateLabel(menu.businessDate)} · Dine-in menu
-            </p>
+            <p className="truncate font-display text-[18px] font-semibold leading-tight tracking-[-0.01em] text-ink">{restaurant.name || 'Restaurant'}</p>
+            <p className="truncate text-[11px] text-muted">Dine-in menu · {formatDateLabel(menu.businessDate)}</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#163329] px-3 py-1.5 text-[12px] font-semibold text-[#F4EFE2]">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-espresso px-3 py-1.5 text-[12px] font-bold text-butter">
+            <MapPin className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
             {tableLabel}
           </span>
         </div>
         {categories.length > 0 ? (
-          <nav aria-label="Menu categories" className="mx-auto max-w-3xl px-4 pb-2.5 sm:px-6">
+          <nav aria-label="Menu categories" className="mx-auto max-w-4xl px-4 pb-2.5 sm:px-6">
             <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
               {filteredCategories.map((category) => {
                 const active = activeCategory === category.id;
@@ -781,8 +777,8 @@ export function PublicOrderPage() {
                     className={cn(
                       'shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition',
                       active
-                        ? 'bg-brand text-white shadow-[0_6px_14px_-8px_rgba(27,84,60,.9)]'
-                        : 'border border-line bg-white/80 text-[#4E5A53] hover:border-line-strong hover:bg-white hover:text-ink',
+                        ? 'bg-brand text-white shadow-[0_6px_14px_-8px_rgba(230,74,50,.9)]'
+                        : 'border border-line bg-surface text-ink-soft hover:border-line-strong hover:text-ink',
                     )}
                   >
                     {category.name}
@@ -790,7 +786,7 @@ export function PublicOrderPage() {
                 );
               })}
               {filteredCategories.length === 0 && search.trim() ? (
-                <span className="whitespace-nowrap rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-[12.5px] text-muted">
+                <span className="whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-[12.5px] text-muted">
                   No matches for “{search.trim()}”
                 </span>
               ) : null}
@@ -799,76 +795,53 @@ export function PublicOrderPage() {
         ) : null}
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 pb-36 pt-4 sm:px-6 sm:pt-6">
+      <main className="mx-auto max-w-4xl px-4 pb-36 pt-4 sm:px-6 sm:pt-5">
         {!online ? (
           <InlineAlert tone="amber" className="mb-4">
             You’re offline. Today’s menu may be out of date — reconnect to place your order.
           </InlineAlert>
         ) : null}
 
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-[26px] border border-line bg-white px-5 py-6 shadow-card sm:px-7 sm:py-7">
-          <div className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full bg-[#E7F2EB]" aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-20 right-16 h-40 w-40 rounded-full bg-[#FFF2DA]/80" aria-hidden="true" />
-          <div className="relative">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9E1D2] bg-brand-soft/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.09em] text-brand-dark">
-                <Check className="h-3 w-3" aria-hidden="true" /> {tableLabel}
-              </span>
-              <span className="rounded-full border border-line bg-[#FBFAF7] px-2.5 py-1 text-[11px] font-semibold text-muted">
-                Order from your phone
-              </span>
-            </div>
-            <h1 className="mt-3.5 font-display text-[32px] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[40px]">
-              What would you like today?
-            </h1>
-            <p className="mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-[#4E5A53] sm:text-[14px]">
-              Fresh from the kitchen at {restaurant.name || 'the restaurant'}. Pick your dishes, send the ticket, and we’ll bring it to {tableLabel}. Dishes disappear as today’s kitchen prep runs out.
-            </p>
-            {restaurant.address ? (
-              <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-relaxed text-muted">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {restaurant.address}
-              </p>
-            ) : null}
-            <div className="mt-4 flex flex-wrap gap-2 text-[11.5px] text-muted">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBFAF7] px-2.5 py-1 ring-1 ring-line">
-                <Info className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> No app, no account, no online payment
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[22px] font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-[26px]">What would you like today?</h1>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <Info className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> No app, no account · pay at the table
               </span>
               {menu.tax?.enabled ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBFAF7] px-2.5 py-1 ring-1 ring-line">
+                <span className="inline-flex items-center gap-1.5">
                   <Receipt className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                   {menu.tax.pricesIncludeTax ? 'Prices include GST' : 'GST added on your ticket'}
                 </span>
               ) : null}
+            </p>
+          </div>
+          {hasMenuItems ? (
+            <div className="relative w-full sm:max-w-xs">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+              <label htmlFor="public-menu-search" className="sr-only">
+                Search today’s menu
+              </label>
+              <input
+                id="public-menu-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search dishes…"
+                className="input-base h-11 rounded-2xl bg-surface pl-10 pr-4 text-[13.5px]"
+              />
             </div>
-          </div>
-        </section>
-
-        {/* Search */}
-        {hasMenuItems ? (
-          <div className="relative mt-5">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <label htmlFor="public-menu-search" className="sr-only">
-              Search today’s menu
-            </label>
-            <input
-              id="public-menu-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search dishes, e.g. paneer, kulfi…"
-              className="input-base h-11 rounded-2xl pl-10 pr-4 text-[13.5px] shadow-card"
-            />
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
         {/* Menu */}
         {!hasMenuItems ? (
-          <div className="mt-6 rounded-[26px] border border-dashed border-line-strong bg-white/70 px-6 py-12 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cream text-muted">
+          <div className="mt-5 rounded-[26px] border border-dashed border-line-strong bg-surface/70 px-6 py-12 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-butter text-brand-dark ring-1 ring-[#EFDDBE]">
               <UtensilsCrossed className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-4 font-display text-[24px] tracking-[-0.015em] text-ink">The menu is being refreshed</h2>
+            <h2 className="mt-4 text-[20px] font-extrabold tracking-[-0.02em] text-ink">The menu is being refreshed</h2>
             <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
               Dishes aren’t available to order from this table’s QR right now. Please ask a staff member — they can take your order directly.
             </p>
@@ -877,7 +850,7 @@ export function PublicOrderPage() {
             </Button>
           </div>
         ) : filteredCategories.length === 0 ? (
-          <div className="mt-6 rounded-[26px] border border-dashed border-line-strong bg-white/70 px-6 py-10 text-center">
+          <div className="mt-5 rounded-[26px] border border-dashed border-line-strong bg-surface/70 px-6 py-10 text-center">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-cream text-muted">
               <Search className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -888,7 +861,7 @@ export function PublicOrderPage() {
             </Button>
           </div>
         ) : (
-          <div className="mt-6 space-y-9">
+          <div className="mt-5 space-y-8">
             {filteredCategories.map((category) => (
               <section
                 key={category.id}
@@ -899,8 +872,8 @@ export function PublicOrderPage() {
                 aria-labelledby={`category-${category.id}`}
                 className="scroll-mt-[150px]"
               >
-                <div className="mb-3.5 flex items-baseline justify-between gap-3">
-                  <h2 id={`category-${category.id}`} className="font-display text-[25px] leading-none tracking-[-0.015em] text-ink">
+                <div className="mb-3 flex items-baseline justify-between gap-3">
+                  <h2 id={`category-${category.id}`} className="text-[20px] font-extrabold leading-none tracking-[-0.02em] text-ink">
                     {category.name}
                   </h2>
                   <span className="text-[12px] text-muted">
@@ -908,120 +881,122 @@ export function PublicOrderPage() {
                   </span>
                 </div>
 
-                <div className="space-y-3.5">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {category.items.map((item) => {
                     const dishGone = item.manualOutOfStock || !item.dishAvailable;
                     return (
                       <article
                         key={item.id}
                         className={cn(
-                          'overflow-hidden rounded-[22px] border bg-white p-3.5 shadow-card transition sm:p-4',
-                          dishGone ? 'border-line/80 bg-[#FBFAF7]' : 'border-line hover:shadow-lift',
+                          'flex flex-col overflow-hidden rounded-[24px] border bg-surface shadow-card transition',
+                          dishGone ? 'border-line/80' : 'border-line hover:shadow-lift',
                         )}
                       >
-                        <div className="flex gap-3 sm:gap-4">
-                          <div className="relative h-[86px] w-[86px] shrink-0 overflow-hidden rounded-2xl bg-cream sm:h-[104px] sm:w-[104px]">
-                            {item.images?.[0]?.secureUrl ? (
-                              <img
-                                src={item.images[0].secureUrl}
-                                alt={item.images[0].alt || item.name}
-                                loading="lazy"
-                                className={cn('h-full w-full object-cover', dishGone && 'opacity-55 saturate-[0.7]')}
-                              />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[#B8B2A2]">
-                                <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
-                              </div>
-                            )}
-                            {dishGone ? (
-                              <span className="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-[#202623]/82 px-1.5 py-1 text-center text-[9.5px] font-bold uppercase tracking-wide text-white">
-                                {item.manualOutOfStock ? 'Unavailable' : 'Sold out'}
-                              </span>
-                            ) : null}
-                          </div>
-                          <div className="min-w-0 flex-1 py-0.5">
-                            <div className="flex items-start gap-2">
-                              <FoodMark type={item.foodType} className="mt-[3px]" />
-                              <h3 className={cn('min-w-0 flex-1 text-[15.5px] font-bold leading-snug tracking-[-0.01em] sm:text-[16.5px]', dishGone ? 'text-muted' : 'text-ink')}>
-                                {item.name}
-                              </h3>
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
+                          {item.images?.[0]?.secureUrl ? (
+                            <img
+                              src={item.images[0].secureUrl}
+                              alt={item.images[0].alt || item.name}
+                              loading="lazy"
+                              decoding="async"
+                              width={1000}
+                              height={750}
+                              className={cn('h-full w-full object-cover', dishGone && 'opacity-50 saturate-[0.65]')}
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#FFF6E6,#EFE3D0)] text-stone">
+                              <UtensilsCrossed className="h-9 w-9" aria-hidden="true" />
                             </div>
-                            {item.description ? (
-                              <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted sm:line-clamp-3 sm:text-[13px]">
-                                {item.description}
-                              </p>
-                            ) : null}
-                            {item.manualOutOfStock ? (
-                              <p className="mt-1.5 text-[12px] font-semibold text-danger">Not available today</p>
-                            ) : !item.dishAvailable ? (
-                              <p className="mt-1.5 text-[12px] font-semibold text-danger">Sold out for today — check back tomorrow</p>
-                            ) : null}
-                          </div>
+                          )}
+                          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2 py-1 shadow-sm backdrop-blur">
+                            <FoodMark type={item.foodType} />
+                          </span>
+                          {dishGone ? (
+                            <span className="absolute right-3 top-3 rounded-full bg-espresso/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-butter">
+                              {item.manualOutOfStock ? 'Unavailable' : 'Sold out'}
+                            </span>
+                          ) : null}
                         </div>
 
-                        <div className="mt-3 space-y-1.5">
-                          {item.variants.map((variant) => {
-                            const inCart = cart[variant.id]?.quantity || 0;
-                            const max = maxForVariant(variant);
-                            const gone = item.manualOutOfStock || !variant.available;
-                            const stock = variantStockLabel(item, variant);
+                        <div className="flex flex-1 flex-col p-4">
+                          <h3 className={cn('text-[17px] font-extrabold leading-snug tracking-[-0.015em] sm:text-[18px]', dishGone ? 'text-muted' : 'text-ink')}>
+                            {item.name}
+                          </h3>
+                          {item.description ? (
+                            <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted sm:text-[13px]">
+                              {item.description}
+                            </p>
+                          ) : null}
+                          {item.manualOutOfStock ? (
+                            <p className="mt-1.5 text-[12px] font-semibold text-danger">Not available today</p>
+                          ) : !item.dishAvailable ? (
+                            <p className="mt-1.5 text-[12px] font-semibold text-danger">Sold out for today — check back tomorrow</p>
+                          ) : null}
 
-                            if (gone) {
-                              return (
-                                <div key={variant.id} className="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-[#FBFAF7] px-3 py-2">
-                                  <div className="min-w-0">
-                                    <p className="truncate text-[13px] font-semibold text-muted">{variant.name}</p>
-                                    <p className="tabular text-[12px] text-muted">{formatMoney(variant.pricePaise)}</p>
+                          <div className="mt-3 space-y-1.5">
+                            {item.variants.map((variant) => {
+                              const inCart = cart[variant.id]?.quantity || 0;
+                              const max = maxForVariant(variant);
+                              const gone = item.manualOutOfStock || !variant.available;
+                              const stock = variantStockLabel(item, variant);
+
+                              if (gone) {
+                                return (
+                                  <div key={variant.id} className="flex items-center justify-between gap-3 rounded-xl border border-line/70 bg-[#FBF6EE] px-3 py-2">
+                                    <div className="min-w-0">
+                                      <p className="truncate text-[13px] font-semibold text-muted">{variant.name}</p>
+                                      <p className="tabular text-[12px] text-muted">{formatMoney(variant.pricePaise)}</p>
+                                    </div>
+                                    <span className="shrink-0 rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold text-muted">
+                                      {item.manualOutOfStock ? 'Not available today' : 'Sold out'}
+                                    </span>
                                   </div>
-                                  <span className="shrink-0 rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold text-muted">
-                                    {item.manualOutOfStock ? 'Not available today' : 'Sold out'}
-                                  </span>
+                                );
+                              }
+
+                              return (
+                                <div
+                                  key={variant.id}
+                                  className={cn(
+                                    'flex items-center justify-between gap-3 rounded-xl border px-3 py-2 transition',
+                                    inCart ? 'border-[#F5D2C8] bg-brand-soft/60' : 'border-line bg-white',
+                                  )}
+                                >
+                                  <div className="min-w-0">
+                                    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                      <span className="text-[13.5px] font-semibold text-ink">{variant.name}</span>
+                                      <span className="tabular text-[13px] font-bold text-ink">{formatMoney(variant.pricePaise)}</span>
+                                    </p>
+                                    {stock ? (
+                                      <p className={cn('mt-0.5 text-[11.5px]', stock.tone === 'amber' ? 'font-semibold text-amber-deep' : 'text-muted')}>
+                                        {stock.text}
+                                      </p>
+                                    ) : null}
+                                  </div>
+                                  {inCart > 0 ? (
+                                    <Stepper
+                                      size="sm"
+                                      value={inCart}
+                                      min={0}
+                                      max={Math.max(1, max)}
+                                      onChange={(quantity) => setVariantQuantity(variant.id, quantity, max)}
+                                      label={`${item.name} ${variant.name}`}
+                                    />
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => addVariant(variant.id, max)}
+                                      disabled={max <= 0}
+                                      aria-label={`Add ${item.name} ${variant.name} to your order`}
+                                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-[12.5px] font-semibold text-white transition hover:bg-brand-dark active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-cream disabled:text-muted"
+                                    >
+                                      <Plus className="h-4 w-4" aria-hidden="true" /> Add
+                                    </button>
+                                  )}
                                 </div>
                               );
-                            }
-
-                            return (
-                              <div
-                                key={variant.id}
-                                className={cn(
-                                  'flex items-center justify-between gap-3 rounded-xl border px-3 py-2 transition',
-                                  inCart ? 'border-[#BFDCCB] bg-brand-soft/55' : 'border-line bg-white',
-                                )}
-                              >
-                                <div className="min-w-0">
-                                  <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                    <span className="text-[13.5px] font-semibold text-ink">{variant.name}</span>
-                                    <span className="tabular text-[13px] font-bold text-ink">{formatMoney(variant.pricePaise)}</span>
-                                  </p>
-                                  {stock ? (
-                                    <p className={cn('mt-0.5 text-[11.5px]', stock.tone === 'amber' ? 'font-semibold text-amber-deep' : 'text-muted')}>
-                                      {stock.text}
-                                    </p>
-                                  ) : null}
-                                </div>
-                                {inCart > 0 ? (
-                                  <Stepper
-                                    size="sm"
-                                    value={inCart}
-                                    min={0}
-                                    max={Math.max(1, max)}
-                                    onChange={(quantity) => setVariantQuantity(variant.id, quantity, max)}
-                                    label={`${item.name} ${variant.name}`}
-                                  />
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => addVariant(variant.id, max)}
-                                    disabled={max <= 0}
-                                    aria-label={`Add ${item.name} ${variant.name} to your order`}
-                                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[#163329] px-3.5 text-[12.5px] font-semibold text-[#F6EFE2] transition hover:bg-brand active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-cream disabled:text-muted"
-                                  >
-                                    <Plus className="h-4 w-4" aria-hidden="true" /> Add
-                                  </button>
-                                )}
-                              </div>
-                            );
-                          })}
+                            })}
+                          </div>
                         </div>
                       </article>
                     );
@@ -1049,21 +1024,21 @@ export function PublicOrderPage() {
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="flex w-full items-center justify-between gap-3 rounded-[20px] bg-[#163329] px-4 py-3 text-left text-[#F4EFE2] shadow-lift ring-1 ring-white/10 transition hover:bg-[#1B4033] active:scale-[0.995] sm:px-5"
+              className="flex w-full items-center justify-between gap-3 rounded-[20px] bg-espresso px-4 py-3 text-left text-butter shadow-lift ring-1 ring-white/10 transition hover:bg-charcoal active:scale-[0.995] sm:px-5"
             >
               <span className="flex min-w-0 items-center gap-3">
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
                   <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />
-                  <span className="tabular absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E1A54A] px-1 text-[10.5px] font-bold text-[#3A2608]">
+                  <span className="tabular absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1 text-[10.5px] font-bold text-espresso">
                     {cartCount}
                   </span>
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[13.5px] font-bold leading-tight">{cartCount === 1 ? '1 dish in your order' : `${cartCount} dishes in your order`}</span>
-                  <span className="tabular mt-0.5 block text-[12px] text-[#BFDCCB]">Estimated {formatMoney(cartTotalPaise)} · {tableLabel}</span>
+                  <span className="tabular mt-0.5 block text-[12px] text-[#C9B9A6]">Estimated {formatMoney(cartTotalPaise)} · {tableLabel}</span>
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#F4EFE2] px-3 py-2 text-[12.5px] font-bold text-[#163329]">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-butter px-3 py-2 text-[12.5px] font-bold text-espresso">
                 View order
               </span>
             </button>

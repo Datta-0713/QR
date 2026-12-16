@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius } from './theme.js';
 
 const STATUS_COPY = {
-  live: { label: 'Live', tone: 'brand' },
+  live: { label: 'Live', tone: 'success' },
   polling: { label: 'Auto-refresh 6s', tone: 'amber' },
   connecting: { label: 'Connecting…', tone: 'neutral' },
   reconnecting: { label: 'Reconnecting…', tone: 'amber' },
@@ -11,7 +11,8 @@ const STATUS_COPY = {
 
 const STATUS_STYLES = {
   brand: { bg: colors.brandSoft, fg: colors.brandDark },
-  amber: { bg: colors.amberSoft, fg: '#8A5A18' },
+  success: { bg: colors.successSoft, fg: colors.successDark },
+  amber: { bg: colors.amberSoft, fg: colors.amberDeep },
   neutral: { bg: colors.cream, fg: colors.muted },
 };
 
@@ -47,7 +48,7 @@ export function StaffHeader({
               onPress={onToggleVoice}
               style={[styles.headerChip, voiceEnabled ? styles.voiceChipOn : null]}
             >
-              <Text style={[styles.headerChipText, voiceEnabled ? { color: colors.brandDark } : null]} numberOfLines={1}>
+              <Text style={[styles.headerChipText, voiceEnabled ? { color: colors.amberDeep } : null]} numberOfLines={1}>
                 {voiceEnabled ? 'Voice on' : 'Voice off'}
               </Text>
             </Pressable>
@@ -87,8 +88,8 @@ const styles = StyleSheet.create({
   title: { fontSize: 26, fontWeight: '800', color: colors.ink, letterSpacing: -0.5, marginTop: 2 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 4 },
   headerChip: {
-    minHeight: 34,
-    paddingHorizontal: 11,
+    minHeight: 40,
+    paddingHorizontal: 12,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.line,
@@ -96,7 +97,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  voiceChipOn: { backgroundColor: colors.brandSoft, borderColor: colors.brandBorder },
+  voiceChipOn: { backgroundColor: colors.amberSoft, borderColor: colors.amberBorder },
   headerChipText: { fontSize: 12, fontWeight: '700', color: colors.inkSoft },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, gap: 10 },
   metaText: { flex: 1, fontSize: 12.5, color: colors.muted },

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { AlertTriangle, Check, Info, Loader2, RefreshCw, Search, X } from 'lucide-react';
+import { AlertTriangle, Check, Flame, Info, Loader2, RefreshCw, Search, X } from 'lucide-react';
 import { cn } from '../lib/format.js';
 
 /* -------------------------------------------------------------------------- */
@@ -11,19 +11,15 @@ export function BrandMark({ size = 'md' }) {
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-[13px] bg-brand text-[#F6EFE2] shadow-[inset_0_0_0_1px_rgba(255,255,255,.16),0_6px_14px_-8px_rgba(20,60,42,.8)]',
+        'inline-flex shrink-0 items-center justify-center rounded-[13px] bg-brand text-butter shadow-[inset_0_0_0_1px_rgba(255,255,255,.2),0_8px_18px_-10px_rgba(230,74,50,.9)]',
         size === 'sm' ? 'h-9 w-9 rounded-[11px]' : size === 'lg' ? 'h-12 w-12 rounded-[16px]' : 'h-11 w-11',
       )}
     >
-      <svg viewBox="0 0 32 32" className={size === 'sm' ? 'h-5 w-5' : 'h-6 w-6'} fill="none">
-        <path
-          d="M16.4 4.2c5.6.5 9.8 4.5 10.1 9.9.4 6.7-4 11.9-10.5 12.2-4.2.2-7.6-1.6-9.7-4.7 5.9.5 10-2.7 10.4-8.6.2-3 .1-5.8-.3-8.8Z"
-          fill="currentColor"
-        />
-        <path d="M6.6 25.6c3.6-3.7 7.2-6.9 11.4-9.7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-        <rect x="5" y="6.4" width="3" height="3" rx=".8" fill="#E1A54A" />
-        <rect x="9.6" y="6.4" width="3" height="3" rx=".8" fill="#E1A54A" opacity=".55" />
-      </svg>
+      <Flame
+        className={size === 'sm' ? 'h-[19px] w-[19px]' : size === 'lg' ? 'h-6 w-6' : 'h-[22px] w-[22px]'}
+        strokeWidth={1.9}
+        fill="currentColor"
+      />
     </span>
   );
 }
@@ -36,10 +32,10 @@ export function FoodMark({ type = 'VEG', className }) {
         ? 'border-amber-deep text-amber-deep'
         : type === 'OTHER'
           ? 'border-muted text-muted'
-          : 'border-brand text-brand';
+          : 'border-success text-success';
   return (
     <span
-      title={type === 'NON_VEG' ? 'Non-vegetarian' : type === 'EGG' ? 'Contains egg' : 'Vegetarian'}
+      title={type === 'NON_VEG' ? 'Non-vegetarian' : type === 'EGG' ? 'Contains egg' : type === 'OTHER' ? 'Other' : 'Vegetarian'}
       aria-label={type === 'NON_VEG' ? 'Non-vegetarian' : type === 'EGG' ? 'Contains egg' : type === 'OTHER' ? 'Other' : 'Vegetarian'}
       className={cn('inline-flex h-[15px] w-[15px] shrink-0 items-center justify-center rounded-[3px] border-[1.5px] bg-white', tone, className)}
     >
@@ -53,15 +49,16 @@ export function FoodMark({ type = 'VEG', className }) {
 /* -------------------------------------------------------------------------- */
 
 const BUTTON_VARIANTS = {
-  primary: 'bg-brand text-white hover:bg-brand-dark shadow-[0_10px_20px_-12px_rgba(27,84,60,.9)]',
-  secondary: 'bg-surface text-ink border border-line-strong hover:bg-cream/70',
+  primary: 'bg-brand text-white hover:bg-brand-dark shadow-[0_10px_22px_-12px_rgba(230,74,50,.9)]',
+  secondary: 'bg-surface text-ink border border-line-strong hover:bg-butter/70',
   outline: 'bg-transparent text-ink border border-line-strong hover:bg-surface',
-  soft: 'bg-brand-soft text-brand-dark hover:bg-[#d9ebdf]',
+  soft: 'bg-brand-soft text-brand-dark hover:bg-[#f7d9d1]',
   ghost: 'bg-transparent text-muted hover:bg-cream hover:text-ink',
-  danger: 'bg-danger text-white hover:brightness-95 shadow-[0_10px_20px_-12px_rgba(185,67,59,.85)]',
-  'danger-soft': 'bg-danger-soft text-danger hover:bg-[#f6dcd9]',
-  amber: 'bg-amber-soft text-amber-deep hover:bg-[#ffe7c4]',
-  dark: 'bg-[#17352A] text-[#F6EFE2] hover:bg-[#1d4335]',
+  danger: 'bg-danger text-white hover:brightness-95 shadow-[0_10px_22px_-12px_rgba(196,61,50,.85)]',
+  'danger-soft': 'bg-danger-soft text-danger hover:bg-[#f6dbd7]',
+  amber: 'bg-amber-soft text-amber-deep hover:bg-[#ffe8c0]',
+  success: 'bg-success text-white hover:bg-success-dark',
+  dark: 'bg-espresso text-butter hover:bg-charcoal',
 };
 
 const BUTTON_SIZES = {
@@ -93,12 +90,12 @@ export function Button({ variant = 'primary', size = 'md', loading = false, icon
 }
 
 const BADGE_TONES = {
-  neutral: 'bg-cream text-[#58615B] ring-[#E1DDD2]',
-  success: 'bg-brand-soft text-brand-dark ring-[#C9E1D2]',
-  amber: 'bg-amber-soft text-amber-deep ring-[#F3D9AE]',
-  danger: 'bg-danger-soft text-danger ring-[#F1CFCB]',
-  info: 'bg-[#EAF1F8] text-[#2D5B86] ring-[#CADCEC]',
-  dark: 'bg-[#2A3B33] text-[#F4EFE4] ring-[#2A3B33]',
+  neutral: 'bg-cream text-ink-soft ring-[#E3D7C6]',
+  success: 'bg-success-soft text-success-dark ring-[#C7DFD0]',
+  amber: 'bg-amber-soft text-amber-deep ring-[#F2DCB2]',
+  danger: 'bg-danger-soft text-danger ring-[#EFCFCB]',
+  info: 'bg-info-soft text-info ring-[#CEDEEA]',
+  dark: 'bg-espresso text-butter ring-espresso',
 };
 
 export function Badge({ tone = 'neutral', dot = false, className, children }) {
@@ -128,7 +125,7 @@ export function SectionCard({ title, description, action, className, bodyClassNa
       {title || action ? (
         <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-1 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
-            {title ? <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{title}</h2> : null}
+            {title ? <h2 className="text-[16.5px] font-bold tracking-[-0.015em] text-ink">{title}</h2> : null}
             {description ? <p className="mt-1 text-[13px] leading-relaxed text-muted">{description}</p> : null}
           </div>
           {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
@@ -143,9 +140,9 @@ export function PageHeader({ eyebrow, title, description, actions }) {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:mb-7 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0 max-w-2xl">
-        {eyebrow ? <p className="section-label mb-2">{eyebrow}</p> : null}
-        <h1 className="font-display text-[30px] leading-[1.1] tracking-[-0.015em] text-ink sm:text-[36px]">{title}</h1>
-        {description ? <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted">{description}</p> : null}
+        {eyebrow ? <p className="section-label mb-2 text-brand-dark">{eyebrow}</p> : null}
+        <h1 className="text-[27px] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[32px]">{title}</h1>
+        {description ? <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -158,12 +155,13 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'brand', loadi
     amber: 'bg-amber-soft text-amber-deep',
     ink: 'bg-cream text-ink',
     danger: 'bg-danger-soft text-danger',
-    blue: 'bg-[#EAF1F8] text-[#2D5B86]',
+    blue: 'bg-info-soft text-info',
+    success: 'bg-success-soft text-success-dark',
   };
   return (
     <Card className={cn('p-5', className)}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] font-medium text-muted">{label}</p>
+        <p className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-muted">{label}</p>
         {Icon ? (
           <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl', tones[tone] || tones.brand)}>
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -174,7 +172,7 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'brand', loadi
         {loading ? (
           <Skeleton className="h-8 w-28" />
         ) : (
-          <p className="tabular font-display text-[28px] leading-none tracking-[-0.02em] text-ink sm:text-[32px]">{value}</p>
+          <p className="tabular text-[27px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-[30px]">{value}</p>
         )}
       </div>
       {hint ? <p className="mt-2.5 text-[12.5px] leading-snug text-muted">{hint}</p> : null}
@@ -251,7 +249,7 @@ export function Switch({ checked, onChange, disabled = false, label, description
       onClick={() => onChange?.(!checked)}
       className={cn(
         'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-50',
-        checked ? 'bg-brand' : 'bg-[#D6D9D2]',
+        checked ? 'bg-brand' : 'bg-[#D8CCBC]',
       )}
     >
       <span className={cn('inline-block h-[18px] w-[18px] rounded-full bg-white shadow-sm transition-transform duration-200', checked ? 'translate-x-[23px]' : 'translate-x-[3px]')} />
@@ -275,7 +273,7 @@ export function Switch({ checked, onChange, disabled = false, label, description
 
 export function Segmented({ options, value, onChange, className, size = 'md', ariaLabel }) {
   return (
-    <div role="group" aria-label={ariaLabel} className={cn('no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-[14px] bg-[#ECEAE3] p-1', className)}>
+    <div role="group" aria-label={ariaLabel} className={cn('no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-[14px] bg-[#EFE7DA] p-1', className)}>
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -287,7 +285,7 @@ export function Segmented({ options, value, onChange, className, size = 'md', ar
             className={cn(
               'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] font-semibold transition-all duration-150',
               size === 'sm' ? 'h-8 px-3 text-[12.5px]' : 'h-9 px-3.5 text-[13px]',
-              active ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(32,38,35,.08),0_4px_10px_-6px_rgba(32,38,35,.25)]' : 'text-[#6D756F] hover:text-ink',
+              active ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(33,27,24,.08),0_4px_10px_-6px_rgba(33,27,24,.25)]' : 'text-muted hover:text-ink',
             )}
           >
             {option.icon ? <option.icon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
@@ -304,9 +302,9 @@ export function Segmented({ options, value, onChange, className, size = 'md', ar
 
 export function ProgressBar({ value, tone = 'brand', className }) {
   const clamped = Math.min(100, Math.max(0, Number(value) || 0));
-  const tones = { brand: 'bg-brand', amber: 'bg-amber', danger: 'bg-danger', ink: 'bg-ink' };
+  const tones = { brand: 'bg-brand', amber: 'bg-amber', danger: 'bg-danger', ink: 'bg-ink-soft', success: 'bg-success' };
   return (
-    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-[#ECEAE2]', className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(clamped)}>
+    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-[#EFE6D8]', className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(clamped)}>
       <div className={cn('h-full rounded-full transition-[width] duration-500', tones[tone] || tones.brand)} style={{ width: `${clamped}%` }} />
     </div>
   );
@@ -341,16 +339,16 @@ export function Spinner({ className }) {
 }
 
 export function Skeleton({ className }) {
-  return <div className={cn('animate-pulse rounded-xl bg-[#E9E7E0]', className)} aria-hidden="true" />;
+  return <div className={cn('animate-pulse rounded-xl bg-[#EBE2D4]', className)} aria-hidden="true" />;
 }
 
 export function InlineAlert({ tone = 'amber', title, children, action, className }) {
   const tones = {
-    amber: 'border-[#F0D8AE] bg-amber-soft text-[#7A4C12]',
-    danger: 'border-[#F1CFCB] bg-danger-soft text-[#8F2E28]',
-    success: 'border-[#C9E1D2] bg-brand-soft text-brand-dark',
-    info: 'border-[#CADCEC] bg-[#EAF1F8] text-[#2D5B86]',
-    neutral: 'border-line bg-cream text-muted',
+    amber: 'border-[#F0D9B0] bg-amber-soft text-[#7A4A10]',
+    danger: 'border-[#EFCFCB] bg-danger-soft text-danger',
+    success: 'border-[#C7DFD0] bg-success-soft text-success-dark',
+    info: 'border-[#CEDEEA] bg-info-soft text-info',
+    neutral: 'border-line bg-cream text-ink-soft',
   };
   const Icon = tone === 'danger' || tone === 'amber' ? AlertTriangle : tone === 'success' ? Check : Info;
   return (
@@ -368,10 +366,10 @@ export function InlineAlert({ tone = 'amber', title, children, action, className
 export function EmptyState({ icon: Icon, title, description, action, className }) {
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-12 text-center', className)}>
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cream text-muted">
+      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-butter text-brand-dark ring-1 ring-[#EFDDBE]">
         {Icon ? <Icon className="h-6 w-6" aria-hidden="true" /> : <Info className="h-6 w-6" aria-hidden="true" />}
       </span>
-      <h3 className="mt-4 text-base font-semibold text-ink">{title}</h3>
+      <h3 className="mt-4 text-base font-bold text-ink">{title}</h3>
       {description ? <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{description}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
@@ -380,11 +378,11 @@ export function EmptyState({ icon: Icon, title, description, action, className }
 
 export function ErrorState({ title = 'We could not load this', message, onRetry, className }) {
   return (
-    <div role="alert" className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E4C5C1] bg-[#FCF6F5] px-6 py-10 text-center', className)}>
+    <div role="alert" className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E8C9C4] bg-[#FDF7F6] px-6 py-10 text-center', className)}>
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-danger-soft text-danger">
         <AlertTriangle className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h3 className="mt-3.5 text-base font-semibold text-ink">{title}</h3>
+      <h3 className="mt-3.5 text-base font-bold text-ink">{title}</h3>
       {message ? <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">{message}</p> : null}
       {onRetry ? (
         <Button variant="secondary" size="sm" icon={RefreshCw} onClick={onRetry} className="mt-4">
@@ -487,7 +485,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
-      <div className="animate-fade absolute inset-0 bg-[#12211B]/55 backdrop-blur-[3px]" onClick={() => onCloseRef.current?.()} aria-hidden="true" />
+      <div className="animate-fade absolute inset-0 bg-[#211B18]/60 backdrop-blur-[3px]" onClick={() => onCloseRef.current?.()} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
@@ -499,7 +497,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         {title ? (
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
             <div className="min-w-0">
-              <h2 id={titleId} className="font-display text-[23px] leading-tight tracking-[-0.01em] text-ink">
+              <h2 id={titleId} className="text-[20px] font-bold leading-tight tracking-[-0.02em] text-ink">
                 {title}
               </h2>
               {description ? <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{description}</p> : null}
@@ -512,7 +510,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
           </div>
         ) : null}
         <div className={cn('min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6', bodyClassName)}>{children}</div>
-        {footer ? <div className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-line bg-[#FBFAF7] px-5 py-4 sm:px-6', className && 'print:hidden')}>{footer}</div> : null}
+        {footer ? <div className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-line bg-[#FBF6EE] px-5 py-4 sm:px-6', className && 'print:hidden')}>{footer}</div> : null}
       </div>
     </div>
   );

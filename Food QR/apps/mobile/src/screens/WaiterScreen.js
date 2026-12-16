@@ -77,7 +77,7 @@ function variantStockLabel(item, variant) {
 
 function FoodDot({ type = 'VEG' }) {
   const color =
-    type === 'NON_VEG' ? colors.danger : type === 'EGG' ? colors.amberDeep : type === 'OTHER' ? colors.muted : colors.brand;
+    type === 'NON_VEG' ? colors.danger : type === 'EGG' ? colors.amberDeep : type === 'OTHER' ? colors.muted : colors.success;
   return (
     <View style={[styles.foodDotOuter, { borderColor: color }]} accessibilityLabel={type === 'NON_VEG' ? 'Non-vegetarian' : 'Vegetarian'}>
       <View style={[styles.foodDotInner, { backgroundColor: color }]} />
@@ -1151,7 +1151,7 @@ export function WaiterScreen({ session, onSignOut, onUnauthorized }) {
                                   ) : (
                                     <Button
                                       label="Add"
-                                      variant="dark"
+                                      variant="primary"
                                       size="sm"
                                       onPress={() => addVariant(variant.id)}
                                       style={{ minWidth: 68 }}
@@ -1216,7 +1216,7 @@ export function WaiterScreen({ session, onSignOut, onUnauthorized }) {
                   ? 'Sending to the kitchen…'
                   : `Send to kitchen${cartCount ? ` · ${cartCount} ${cartCount === 1 ? 'item' : 'items'}` : ''}`
               }
-              variant="dark"
+              variant="primary"
               loading={submitting}
               disabled={submitting || !selectedTableId || !payload}
               onPress={submitOrder}
@@ -1391,7 +1391,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
-  noteText: { fontSize: 12.5, fontWeight: '700', color: '#6E4510', lineHeight: 18 },
+  noteText: { fontSize: 12.5, fontWeight: '700', color: colors.amberDeep, lineHeight: 18 },
   lineRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 11, gap: 10 },
   lineDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
   qtyBox: {
@@ -1408,7 +1408,7 @@ const styles = StyleSheet.create({
   lineName: { fontSize: 14.5, fontWeight: '800', color: colors.ink, lineHeight: 20 },
   lineVariantInline: { fontSize: 12.5, fontWeight: '600', color: colors.muted },
   strike: { textDecorationLine: 'line-through', color: colors.muted },
-  lineNote: { marginTop: 3, fontSize: 12.5, lineHeight: 18, color: '#6E4510', fontWeight: '600' },
+  lineNote: { marginTop: 3, fontSize: 12.5, lineHeight: 18, color: colors.amberDeep, fontWeight: '600' },
   lineMeta: { marginTop: 3, fontSize: 11.5, lineHeight: 16, color: colors.muted },
   lineFooter: { flexDirection: 'row', alignItems: 'center', marginTop: 8, flexWrap: 'wrap' },
   lockedHint: { fontSize: 11.5, color: colors.muted, marginLeft: 8 },
@@ -1422,7 +1422,7 @@ const styles = StyleSheet.create({
   editNowRow: { backgroundColor: colors.surface, borderRadius: 13, borderWidth: 1, borderColor: colors.line, padding: 12, marginBottom: 14 },
   editLabel: { fontSize: 10.5, fontWeight: '800', letterSpacing: 0.7, textTransform: 'uppercase', color: colors.muted },
   editNowValue: { marginTop: 3, fontSize: 14.5, fontWeight: '800', color: colors.ink, lineHeight: 20 },
-  editNote: { marginTop: 6, fontSize: 12.5, lineHeight: 18, color: '#6E4510', fontWeight: '600' },
+  editNote: { marginTop: 6, fontSize: 12.5, lineHeight: 18, color: colors.amberDeep, fontWeight: '600' },
   editQtyRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1464,7 +1464,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 3,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
   },
   foodDotInner: { width: 7, height: 7, borderRadius: 4 },
   dishName: { fontSize: 15.5, fontWeight: '800', color: colors.ink, lineHeight: 21 },
@@ -1482,7 +1482,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
-  variantRowActive: { borderColor: colors.brandBorder, backgroundColor: '#F3F9F5' },
+  variantRowActive: { borderColor: colors.brandBorder, backgroundColor: colors.brandSoft },
   variantName: { fontSize: 13.5, fontWeight: '700', color: colors.ink },
   variantStock: { marginTop: 1, fontSize: 11.5, color: colors.muted },
   variantGone: { marginTop: 1, fontSize: 11.5, color: colors.danger, fontWeight: '600' },
@@ -1503,7 +1503,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    shadowColor: '#163329',
+    shadowColor: '#211B18',
     shadowOpacity: 0.28,
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
